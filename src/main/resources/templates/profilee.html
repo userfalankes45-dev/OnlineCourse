@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>İstifadəçi Profili</title>
+    <style>
+        .profile-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .profile-stat-box {
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .profile-stat-box i {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #0d6efd;
+        }
+        .profile-stat-box h5 {
+            font-size: 14px;
+            color: #6c757d;
+            margin-bottom: 5px;
+        }
+        .profile-stat-box h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0;
+        }
+        .nav-pills .nav-link {
+            color: #495057;
+            font-weight: 500;
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin-bottom: 8px;
+        }
+        .nav-pills .nav-link.active {
+            background-color: #0d6efd;
+            color: #fff;
+        }
+        .tab-content {
+            background: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 25px;
+        }
+        .badge-vip {
+            background-color: #ffc107;
+            color: #000;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<script th:inline="javascript">
+    document.addEventListener('DOMContentLoaded', function () {
+        var hash = window.location.hash;
+        if (hash) {
+            var trigger = document.querySelector('button[data-bs-target="' + hash + '"]');
+            if (trigger) {
+                new bootstrap.Tab(trigger).show();
+            }
+        }
+    });
+</script>
+<main layout:fragment="content">
+
+    <section class="page-header section-padding" style="background: #f4f7fa; padding: 50px 0;">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h2>Şəxsi Kabinet</h2>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <ul class="breadcrumb justify-content-md-end m-0 bg-transparent">
+                        <li class="breadcrumb-item"><a href="/">Ana Səhifə</a></li>
+                        <li class="breadcrumb-item active">Profil</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" style="padding: 60px 0;">
+        <div class="container">
+            <!-- Statistika və Ümumi Vizual Panellər -->
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="profile-stat-box">
+                        <i class="fa-solid fa-wallet"></i>
+                        <h5>Saytdakı Balans</h5>
+                        <span th:text="${#numbers.formatDecimal(user.balance, 1, 'POINT', 2, 'COMMA') + ' AZN'}"></span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="profile-stat-box">
+                        <i class="fa-solid fa-crown"></i>
+                        <h5>VIP Abunəlik Statusu</h5>
+                        <h3>
+                            <span th:if="${user.vipStatus}" class="badge badge-vip">Aktiv</span>
+                            <span th:unless="${user.vipStatus}" class="badge bg-secondary">Deaktiv</span>
+                        </h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="profile-stat-box">
+                        <i class="fa-regular fa-calendar-check"></i>
+                        <h5>VIP Bitmə Tarixi</h5>
+                        <h3 th:text="${user.vipEndDate != null ? #dates.format(user.vipEndDate, 'dd.MM.yyyy') : 'Mövcud deyil'}">--.--.----</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Əsas Menyu və Təfərrüatlar -->
+            <div class="row mt-4">
+                <!-- Sol Menyu Tab-ları -->
+                <div class="col-lg-3 col-md-4">
+                    <div class="profile-card">
+                        <div class="text-center mb-4">
+                            <img th:src="${user.avatarUrl != null ? user.avatarUrl : '/front/assets/images/all-img/teacher-1.png'}"
+                                 class="rounded-circle mb-3" width="100" height="100" alt="Profil Şəkli" style="object-fit: cover;">
+                            <h5 th:text="${user.firstname + ' ' + user.lastname}">İstifadəçi Adı</h5>
+                            <p class="text-muted small" th:text="${user.email}">user@example.com</p>
+                        </div>
+                        <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                            <button class="nav-link active text-start" id="v-pills-subjects-tab" data-bs-toggle="pill" data-bs-target="#v-pills-subjects" type="button" role="tab"><i class="fa-solid fa-book-open me-2"></i> Qoşulduğum Fənlər</button>
+                            <button class="nav-link text-start" id="v-pills-absences-tab" data-bs-toggle="pill" data-bs-target="#v-pills-absences" type="button" role="tab"><i class="fa-solid fa-user-xmark me-2"></i> Qayıblar (Davamiyyət)</button>
+                            <button class="nav-link text-start" id="v-pills-account-tab" data-bs-toggle="pill" data-bs-target="#v-pills-account" type="button" role="tab"><i class="fa-solid fa-user-gear me-2"></i> Hesab Məlumatları</button>
+                            <button class="nav-link text-start" id="v-pills-password-tab" data-bs-toggle="pill" data-bs-target="#v-pills-password" type="button" role="tab"><i class="fa-solid fa-key me-2"></i> Parol Yeniləmə</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ Tərəf - Tab Məzmunları -->
+                <div class="col-lg-9 col-md-8">
+                    <div class="tab-content" id="v-pills-tabContent">
+
+                        <!-- 1. Qoşulduğu Fənlər / Kurslar -->
+                        <div class="tab-pane fade show active" id="v-pills-subjects" role="tabpanel">
+                            <h4 class="mb-4">Qoşulduğum Fənlər vən Kurslar</h4>
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle">
+                                    <thead class="table-light">
+                                    <tr>
+                                        <th>Fənn / Kurs Adı</th>
+                                        <th>Müəllim</th>
+                                        <th>Qoşulma Tarixi</th>
+                                        <th>Status</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr th:each="subject : ${enrolledSubjects}">
+                                        <td th:text="${subject.name}">Riyaziyyat</td>
+                                        <td th:text="${subject.teacherName}">Əli Məmmədov</td>
+                                        <td th:text="${#dates.format(subject.enrolledDate, 'dd.MM.yyyy')}">01.09.2025</td>
+                                        <td><span class="badge" th:classappend="${subject.statusBadgeClass}" th:text="${subject.status}">Aktiv</span></td>
+                                    </tr>
+                                    <tr th:if="${#lists.isEmpty(enrolledSubjects)}">
+                                        <td colspan="4" class="text-center text-muted">Hələ ki heç bir fənnə qoşulmamısınız.</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 2. Qayıblar (Davamiyyət) -->
+                        <div class="tab-pane fade" id="v-pills-absences" role="tabpanel">
+                            <h4 class="mb-4">Davamiyyət və Qayıb Hesabatı</h4>
+                            <div class="table-responsive">
+                                <table class="table table-bordered align-middle">
+                                    <thead class="table-light">
+                                    <tr>
+                                        <th>Fənn</th>
+                                        <th>Tarix</th>
+                                        <th>Dərs Mövzusu</th>
+                                        <th>Səbəb / Qeyd</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr th:each="absence : ${absences}">
+                                        <td th:text="${absence.subjectName}">Fizika</td>
+                                        <td th:text="${#dates.format(absence.date, 'dd.MM.yyyy')}">15.10.2025</td>
+                                        <td th:text="${absence.lessonTopic}">Kinematika</td>
+                                        <td>
+                                            <span th:if="${absence.excused}" class="badge bg-info text-dark">Üzrlü</span>
+                                            <span th:unless="${absence.excused}" class="badge bg-danger">Üzrsüz</span>
+                                        </td>
+                                    </tr>
+                                    <tr th:if="${#lists.isEmpty(absences)}">
+                                        <td colspan="4" class="text-center text-muted">Qayıb qeydə alınmayıb.</td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- 3. Hesab Məlumatları -->
+
+                        <div class="tab-pane fade" id="v-pills-account" role="tabpanel">
+                            <h4 class="mb-4">Hesab Məlumatlarının Redaktəsi</h4>
+                            <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+                            <form th:action="@{/profile/update}" th:object="${user}" method="post">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Ad</label>
+                                        <input type="text" class="form-control" th:field="*{firstname}" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Soyad</label>
+                                        <input type="text" class="form-control" th:field="*{lastname}" required>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">E-poçt Ünvanı</label>
+                                        <input type="email" class="form-control" th:field="*{email}" required readonly>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label class="form-label">Telefon Nömrəsi</label>
+                                        <input type="text" class="form-control" th:field="*{phone}">
+                                    </div>
+                                    <div class="col-12 mb-3">
+                                        <label class="form-label">Haqqımda</label>
+                                        <textarea class="form-control" th:field="*{biography}" rows="3"></textarea>
+                                    </div>
+                                    <div class="col-12 mt-3">
+                                        <button type="submit" class="btn btn-primary">Yadda Saxla</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- 4. Parol Yeniləmə -->
+                        <div class="tab-pane fade" id="v-pills-password" role="tabpanel">
+                            <h4 class="mb-4">Parolu Dəyişdir</h4>
+                            <div th:if="${passwordSuccess}" class="alert alert-success" th:text="${passwordSuccess}"></div>
+                            <div th:if="${passwordError}" class="alert alert-danger" th:text="${passwordError}"></div>
+                            <form th:action="@{/profile/change-password}" method="post">
+                                <div class="mb-3">
+                                    <label class="form-label">Cari Parol</label>
+                                    <input type="password" name="currentPassword" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Yeni Parol</label>
+                                    <input type="password" name="newPassword" class="form-control" required minlength="6">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Yeni Parolun Təkrarı</label>
+                                    <input type="password" name="confirmPassword" class="form-control" required minlength="6">
+                                </div>
+                                <div class="mt-3">
+                                    <button type="submit" class="btn btn-warning text-white">Parolu Yenilə</button>
+                                </div>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

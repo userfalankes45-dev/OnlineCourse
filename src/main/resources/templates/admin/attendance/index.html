@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Qaiblar</title>
+</head>
+
+<body>
+
+<main layout:fragment="content" class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-0 text-dark">Qaiblar</h4>
+            <p class="text-muted small mb-0">Tələbələrin dərslərə qaib qeydlərinin idarə edilməsi</p>
+        </div>
+        <a th:href="@{/dashboard/attendances/create}" class="btn btn-primary d-flex align-items-center gap-2 shadow-sm">
+            <i class="bi bi-plus-lg"></i> Yeni Qaib Qeydi
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 text-nowrap">
+                    <thead class="table-light text-uppercase fs-7 opacity-75">
+                    <tr>
+                        <th class="ps-4" style="width: 70px;">ID</th>
+                        <th>Tələbə</th>
+                        <th>Kurs</th>
+                        <th>Tarix</th>
+                        <th>Dərs Mövzusu</th>
+                        <th>Status</th>
+                        <th>Qeyd</th>
+                        <th class="pe-4 text-end" style="width: 100px;">Əməliyyatlar</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="attendance : ${attendances}">
+
+                        <td class="ps-4 fw-bold text-muted" th:text="${attendance.id}"></td>
+
+                        <td>
+                            <h6 class="mb-0 fw-semibold text-dark" th:text="${attendance.studentName}"></h6>
+                            <span class="text-muted small" th:text="${attendance.studentEmail}"></span>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-light text-dark border border-secondary border-opacity-10 rounded-pill px-2 py-1"
+                                  th:text="${attendance.courseName}"></span>
+                        </td>
+
+                        <td class="text-muted small" th:text="${#dates.format(attendance.date, 'dd.MM.yyyy')}"></td>
+
+                        <td class="text-muted small" th:text="${attendance.lessonTopic}"></td>
+
+                        <td>
+                            <span class="badge bg-success-subtle text-success px-2 py-1 rounded-pill"
+                                  th:if="${attendance.excused == true}">Üzürlü</span>
+                            <span class="badge bg-danger-subtle text-danger px-2 py-1 rounded-pill"
+                                  th:if="${attendance.excused == false}">Üzürsüz</span>
+                        </td>
+
+                        <td class="text-muted small" th:text="${attendance.note}"></td>
+
+                        <td class="pe-4 text-end">
+                            <a th:href="@{/dashboard/attendances/delete/{id}(id=${attendance.id})}"
+                               onclick="return confirm('Bu qaib qeydini silmək istədiyinizdən əminsiniz?')"
+                               class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1 ms-auto"
+                               style="width: fit-content;"
+                               title="Sil">
+                                <i class="bi bi-trash3-fill"></i> Sil
+                            </a>
+                        </td>
+
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(attendances)}">
+                        <td colspan="8" class="text-center text-muted py-4">Hələ heç bir qaib qeydi yoxdur</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center p-3">
+                <span class="text-muted small">Cəmi <span th:text="${#lists.size(attendances)}">0</span> qeyd</span>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

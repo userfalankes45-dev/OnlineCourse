@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Yeni Sertifikat Ver</title>
+</head>
+<body>
+<main layout:fragment="content" class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-0 text-dark">Yeni Sertifikat</h4>
+            <p class="text-muted small mb-0">Kursu uğurla bitirən tələbə üçün sertifikat məlumatlarını daxil edin</p>
+        </div>
+        <a th:href="@{/dashboard/certificates}" class="btn btn-outline-secondary d-flex align-items-center gap-2 shadow-sm">
+            <i class="bi bi-arrow-left"></i> Siyahıya Geri Dön
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+                    <form method="post" th:action="@{/dashboard/certificates/create}">
+
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label fw-semibold text-muted small">Tələbə</label>
+                                <select name="studentId" class="form-select" required>
+                                    <option value="">Tələbə seçin</option>
+                                    <option th:each="student : ${students}"
+                                            th:value="${student.id}"
+                                            th:text="${student.name + ' ' + student.surname}">
+                                        Asif Əliyev
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label fw-semibold text-muted small">Kurs</label>
+                                <select name="courseId" class="form-select" required>
+                                    <option value="">Kurs seçin</option>
+                                    <option th:each="course : ${courses}"
+                                            th:value="${course.id}"
+                                            th:text="${course.name}">
+                                        Programming
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label fw-semibold text-muted small">İmtahan Balı (%)</label>
+                                <input type="number" name="score" class="form-control" placeholder="Məs: 85" min="0" max="100" required>
+                            </div>
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label fw-semibold text-muted small">Sertifikat Nömrəsi</label>
+                                <input type="text" name="certificateNumber" class="form-control"
+                                       placeholder="Məs: CS-2026-X9R" required>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label fw-semibold text-muted small">Verilmə Tarixi</label>
+                                <input type="date" name="issueDate" class="form-control" required>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                            <a th:href="@{/dashboard/certificates}" class="btn btn-light px-4">Ləğv Et</a>
+                            <button type="submit" class="btn btn-primary px-4">Sertifikatı Təsdiqlə</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

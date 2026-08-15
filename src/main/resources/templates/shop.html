@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+<head>
+    <title>Mağazamız - Kurs Vəsaikləri və Kitablar</title>
+    <style>
+        .shop-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 60px 0;
+            color: #ffffff;
+            margin-bottom: 40px;
+        }
+        .filter-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            margin-bottom: 30px;
+        }
+        .product-card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #f1f5f9;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+            border-color: #e2e8f0;
+        }
+        .badge-discount {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #ef4444;
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 30px;
+            z-index: 2;
+        }
+        .product-img-wrapper {
+            position: relative;
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background-color: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-img-wrapper img {
+            max-height: 85%;
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.5s ease;
+        }
+        .product-card:hover .product-img-wrapper img {
+            transform: scale(1.08);
+        }
+        .product-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .product-category {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #0d6efd;
+            margin-bottom: 6px;
+            letter-spacing: 0.5px;
+        }
+        .product-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        .product-description {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            line-height: 1.5;
+        }
+        .price-box {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        .current-price {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .old-price {
+            font-size: 15px;
+            color: #94a3b8;
+            text-decoration: line-through;
+        }
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-cart {
+            flex: 1;
+            background: #f1f5f9;
+            color: #0f172a;
+            border: none;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .btn-cart:hover {
+            background: #0d6efd;
+            color: white;
+        }
+        .btn-buy {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+        .btn-buy:hover {
+            background: #0b5ed7;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <!-- HEADER BANNER -->
+    <section class="shop-header text-center">
+        <div class="container">
+            <span class="text-info fw-bold text-uppercase tracking-wider fs-6">Tədris Materialları</span>
+            <h1 class="display-5 fw-bold mt-2 text-white">Kitablar və Kurs Vəsailəri</h1>
+            <p class="text-white-50 max-w-2xl mx-auto m-0">Dərslikləri və tədris materiallarını onlayn sifariş edin, biliklərinizi artırın.</p>
+        </div>
+    </section>
+
+    <!-- SHOP SECTION -->
+    <section class="pb-5 mb-5">
+        <div class="container">
+            <div class="row">
+
+                <!-- FILTER / SEARCH SIDEBAR -->
+                <div class="col-lg-3 col-md-4">
+                    <div class="filter-card">
+                        <h5 class="fw-bold mb-3 text-dark"><i class="fa-solid fa-magnifying-glass me-2"></i>Axtarış</h5>
+                        <form action="/shop" method="get">
+                            <div class="input-group mb-4">
+                                <input type="text" name="search" class="form-control" placeholder="Kitab və ya vəsait adı...">
+                                <button class="btn btn-primary" type="submit"><i class="fa-solid fa-arrow-right"></i></button>
+                            </div>
+                        </form>
+
+                        <h5 class="fw-bold mb-3 text-dark"><i class="fa-solid fa-list me-2"></i>Kateqoriyalar</h5>
+                        <div class="list-group list-group-flush">
+                            <a href="/shop" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0 border-0 fw-semibold text-primary">
+                                Bütün Məhsullar <span class="badge bg-primary rounded-pill">12</span>
+                            </a>
+                            <a href="/shop?category=backend" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0 border-0 text-secondary">
+                                Java & Backend <span class="badge bg-light text-dark rounded-pill">5</span>
+                            </a>
+                            <a href="/shop?category=frontend" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0 border-0 text-secondary">
+                                Frontend & Web <span class="badge bg-light text-dark rounded-pill">4</span>
+                            </a>
+                            <a href="/shop?category=database" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center px-0 border-0 text-secondary">
+                                Database & SQL <span class="badge bg-light text-dark rounded-pill">3</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PRODUCTS LIST -->
+                <div class="col-lg-9 col-md-8">
+                    <div class="row g-4">
+
+                        <!-- DINAMIK DATA BLOCK (Backend-dən 'products' gəldikdə) -->
+                        <th:block th:if="${products != null and !products.empty}">
+                            <div class="col-lg-4 col-md-6 col-sm-12" th:each="product : ${products}">
+                                <div class="product-card">
+                                    <div class="badge-discount" th:if="${product.discountPercent != null and product.discountPercent > 0}">
+                                        -<span th:text="${product.discountPercent}">20</span>%
+                                    </div>
+                                    <div class="product-img-wrapper">
+                                        <img th:src="${product.image != null ? product.image : '/front/assets/images/shop/1.jpg'}" th:alt="${product.title}">
+                                    </div>
+                                    <div class="product-body">
+                                        <span class="product-category" th:text="${product.categoryName}">Dərslik</span>
+                                        <h3 class="product-title" th:text="${product.title}">Java Spring Boot 3</h3>
+                                        <p class="product-description" th:text="${product.shortDescription}">Enterprise proqramlaşdırma üzrə praktiki dərslik.</p>
+
+                                        <div class="price-box">
+                                            <span class="current-price" th:text="${#numbers.formatDecimal(product.price, 1, 2)} + ' ₼'">35.00 ₼</span>
+                                            <span class="old-price" th:if="${product.oldPrice != null}" th:text="${#numbers.formatDecimal(product.oldPrice, 1, 2)} + ' ₼'">45.00 ₼</span>
+                                        </div>
+
+                                        <div class="product-actions">
+                                            <a th:href="@{/basket/add/{id}(id=${product.id})}" class="btn-cart">
+                                                <i class="fa-solid fa-cart-shopping"></i> Səbətə At
+                                            </a>
+                                            <a th:href="@{/checkout?productId={id}(id=${product.id})}" class="btn-buy">
+                                                Al
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </th:block>
+
+                        <!-- STATIK DEMO DATA BLOCK (Visual sınaq üçün) -->
+                        <th:block th:if="${products == null or products.empty}">
+
+                            <!-- Product 1 -->
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                                <div class="product-card">
+                                    <div class="badge-discount">-25%</div>
+                                    <div class="product-img-wrapper">
+                                        <img src="/front/assets/images/all-img/shop.jpg" alt="Java Book">
+                                    </div>
+                                    <div class="product-body">
+                                        <span class="product-category">Java & Backend</span>
+                                        <h3 class="product-title">Java Spring Boot 3 & Microservices</h3>
+                                        <p class="product-description">Enterprise proqramlaşdırma, REST API və PostgreSQL inteqrasiyası üzrə praktiki masaüstü dərslik.</p>
+
+                                        <div class="price-box">
+                                            <span class="current-price">30.00 ₼</span>
+                                            <span class="old-price">40.00 ₼</span>
+                                        </div>
+
+                                        <div class="product-actions">
+                                            <a href="/basket/add/1" class="btn-cart">
+                                                <i class="fa-solid fa-cart-shopping"></i> Səbətə At
+                                            </a>
+                                            <a href="/checkout?productId=1" class="btn-buy">
+                                                Al
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Product 2 -->
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                                <div class="product-card">
+                                    <div class="badge-discount">-15%</div>
+                                    <div class="product-img-wrapper">
+                                        <img src="/front/assets/images/all-img/shop.jpg" alt="SQL Book">
+                                    </div>
+                                    <div class="product-body">
+                                        <span class="product-category">Verilənlər Bazası</span>
+                                        <h3 class="product-title">PostgreSQL & Verilənlər Bazası Arxitekturası</h3>
+                                        <p class="product-description">Mürəkkəb SQL sorğuları, optimallaşdırma və indeksləmə mövzularını əhatə edən xüsusi tədris vəsaiti.</p>
+
+                                        <div class="price-box">
+                                            <span class="current-price">25.50 ₼</span>
+                                            <span class="old-price">30.00 ₼</span>
+                                        </div>
+
+                                        <div class="product-actions">
+                                            <a href="/basket/add/2" class="btn-cart">
+                                                <i class="fa-solid fa-cart-shopping"></i> Səbətə At
+                                            </a>
+                                            <a href="/checkout?productId=2" class="btn-buy">
+                                                Al
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Product 3 -->
+                            <div class="col-lg-4 col-md-6 col-sm-12">
+                                <div class="product-card">
+                                    <div class="product-img-wrapper">
+                                        <img src="/front/assets/images/all-img/shop.jpg" alt="Frontend Book">
+                                    </div>
+                                    <div class="product-body">
+                                        <span class="product-category">Frontend & Web</span>
+                                        <h3 class="product-title">HTML, CSS & JavaScript Vəsaiti</h3>
+                                        <p class="product-description">Müasir veb interfeyslərin sıfırdan hazırlanması və Thymeleaf şablonlaşdırma dərslik seti.</p>
+
+                                        <div class="price-box">
+                                            <span class="current-price">20.00 ₼</span>
+                                        </div>
+
+                                        <div class="product-actions">
+                                            <a href="/basket/add/3" class="btn-cart">
+                                                <i class="fa-solid fa-cart-shopping"></i> Səbətə At
+                                            </a>
+                                            <a href="/checkout?productId=3" class="btn-buy">
+                                                Al
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </th:block>
+
+                    </div><!-- END ROW -->
+                </div><!-- END COL-9 -->
+
+            </div><!-- END MAIN ROW -->
+        </div><!-- END CONTAINER -->
+    </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>VIP Planlar</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 text-light">VIP Planlar</h1>
+            <p class="text-secondary mb-0">Platformadakı VIP abunəlik paketlərini idarə edin</p>
+        </div>
+
+        <a href="/dashboard/vip-plans/create" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>
+            Yeni Plan
+        </a>
+    </div>
+
+    <div class="card bg-dark border-0 shadow-lg">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Ad</th>
+                        <th>Qiymət</th>
+                        <th>Müddət</th>
+                        <th>Xüsusiyyətlər</th>
+                        <th>Əməliyyatlar</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(plans)}">
+                        <td colspan="6" class="text-center text-secondary py-4">
+                            Hələ heç bir VIP plan yaradılmayıb
+                        </td>
+                    </tr>
+
+                    <tr th:each="plan : ${plans}">
+                        <td th:text="${plan.id}">1</td>
+
+                        <td>
+                            <span class="fw-bold text-light" th:text="${plan.name}">Plan Adı</span>
+                            <br>
+                            <small class="text-secondary" th:text="${plan.description}">Təsvir</small>
+                        </td>
+
+                        <td th:text="${#numbers.formatDecimal(plan.price, 1, 'POINT', 2, 'COMMA')} + ' ₼'">0.00 ₼</td>
+
+                        <td th:text="${plan.durationInMonths} + ' ay'">1 ay</td>
+
+                        <td>
+                            <span th:if="${plan.fullVideoAccess}" class="badge bg-success me-1">Tam Video</span>
+                            <span th:if="${plan.hdQuality}" class="badge bg-info me-1">HD</span>
+                            <span th:if="${plan.mobileAndDesktopSupport}" class="badge bg-warning text-dark">Mobil/Desktop</span>
+                        </td>
+
+                        <td>
+                            <a th:href="@{/dashboard/vip-plans/update/{id}(id=${plan.id})}"
+                               class="btn btn-sm btn-outline-warning">
+                                <i class="fas fa-edit"></i>
+                            </a>
+
+                            <a th:href="@{/dashboard/vip-plans/delete/{id}(id=${plan.id})}"
+                               class="btn btn-sm btn-outline-danger ms-2"
+                               onclick="return confirm('Bu VIP planı silmək istədiyinizə əminsiniz?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

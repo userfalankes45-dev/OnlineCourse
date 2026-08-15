@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Analitika və Statistika - Admin Panel</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<main layout:fragment="content" class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-0 text-dark">Platformanın Ümumi Statistikası</h4>
+            <p class="text-muted small mb-0">Kurs qeydiyyatları, kitab satışları və tələbə aktivliyinin vizual analitikası</p>
+        </div>
+        <div class="dropdown">
+            <button class="btn btn-white border shadow-sm dropdown-toggle btn-sm fs-7 fw-medium" type="button" data-bs-toggle="dropdown">
+                <i class="bi bi-calendar3 me-1"></i> Bu Ay (May 2026)
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end fs-7">
+                <li><a class="dropdown-menu-item p-2 d-block text-decoration-none text-dark" href="#">Son 7 gün</a></li>
+                <li><a class="dropdown-menu-item p-2 d-block text-decoration-none text-dark" href="#">Bu Ay</a></li>
+                <li><a class="dropdown-menu-item p-2 d-block text-decoration-none text-dark" href="#">Son 3 Ay</a></li>
+                <li><a class="dropdown-menu-item p-2 d-block text-decoration-none text-dark" href="#">Bu İl</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-1 fw-bold fs-7">Toplam Tələbə</h6>
+                        <h3 class="mb-0 fw-bold text-dark">1,248</h3>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-3 text-primary">
+                        <i class="bi bi-people-fill fs-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted small fs-7">
+                    <span class="text-success fw-bold"><i class="bi bi-arrow-up-right"></i> +8.2%</span> yeni qeydiyyat
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-1 fw-bold fs-7">Aktiv Kurslar</h6>
+                        <h3 class="mb-0 fw-bold text-dark">18</h3>
+                    </div>
+                    <div class="bg-success bg-opacity-10 p-3 rounded-3 text-success">
+                        <i class="bi bi-play-btn-fill fs-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted small fs-7">
+                    <strong>4</strong> yeni kurs hazırlanır
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-1 fw-bold fs-7">Satılan Kitablar</h6>
+                        <h3 class="mb-0 fw-bold text-dark">342</h3>
+                    </div>
+                    <div class="bg-info bg-opacity-10 p-3 rounded-3 text-info">
+                        <i class="bi bi-book-half fs-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted small fs-7">
+                    Bu ay <strong>49 ədəd</strong> kuryerdədir
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-1 fw-bold fs-7">Məzuniyyət Faizi</h6>
+                        <h3 class="mb-0 fw-bold text-dark">76.4%</h3>
+                    </div>
+                    <div class="bg-warning bg-opacity-10 p-3 rounded-3 text-warning">
+                        <i class="bi bi-trophy-fill fs-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted small fs-7">
+                    Sertifikat alan tələbələr
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-12 col-xl-8">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-3 px-3 d-flex justify-content-between align-items-center">
+                    <h6 class="fw-bold text-dark mb-0">Gəlir və Satış Trendi (Son 6 Ay)</h6>
+                    <span class="badge bg-light text-secondary fs-7 fw-normal">Yenilənmə: İndi</span>
+                </div>
+                <div class="card-body p-3">
+                    <div style="position: relative; height: 320px; width: 100%;">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-3 px-3">
+                    <h6 class="fw-bold text-dark mb-0">Kursların Satış Payı</h6>
+                </div>
+                <div class="card-body p-3 d-flex align-items-center justify-content-center">
+                    <div style="position: relative; height: 280px; width: 100%;">
+                        <canvas id="coursesPieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-12 col-lg-7">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-3 px-3">
+                    <h6 class="fw-bold text-dark mb-0">Top Satılan Kitablar</h6>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0 text-nowrap">
+                            <thead class="table-light fs-7 opacity-75">
+                            <tr>
+                                <th class="ps-3">Kitab Adı</th>
+                                <th>Stok</th>
+                                <th>Satış Sayı</th>
+                                <th>Toplam Gəlir</th>
+                            </tr>
+                            </thead>
+                            <tbody class="fs-7">
+                            <tr>
+                                <td class="ps-3 fw-medium text-dark">Java Spring Boot Pro</td>
+                                <td><span class="badge bg-success-subtle text-success">85 Ədəd</span></td>
+                                <td class="fw-bold">142</td>
+                                <td class="text-primary fw-semibold">4,970.00 ₼</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 fw-medium text-dark">Alqoritmlər Dünyası</td>
+                                <td><span class="badge bg-warning-subtle text-warning">12 Ədəd</span></td>
+                                <td class="fw-bold">98</td>
+                                <td class="text-primary fw-semibold">2,940.00 ₼</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-3 fw-medium text-dark">PostgreSQL Memarlığı</td>
+                                <td><span class="badge bg-danger-subtle text-danger">3 Ədəd</span></td>
+                                <td class="fw-bold">74</td>
+                                <td class="text-primary fw-semibold">2,590.00 ₼</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white border-0 pt-3 px-3">
+                    <h6 class="fw-bold text-dark mb-0">Canlı Tələbə Aktivliyi</h6>
+                </div>
+                <div class="card-body p-3">
+                    <div class="timeline" style="position: relative; padding-left: 20px; border-left: 2px solid #e9ecef;">
+
+                        <div class="mb-3" style="position: relative;">
+                            <div style="position: absolute; left: -26px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background-color: #0d6efd;"></div>
+                            <div class="fs-7">
+                                <strong class="text-dark">Elnur Məmmədov</strong> "Java Spring" kursunun 4-cü modulunu bitirdi.
+                                <span class="text-muted d-block fs-8">2 dəq əvvəl</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3" style="position: relative;">
+                            <div style="position: absolute; left: -26px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background-color: #198754;"></div>
+                            <div class="fs-7">
+                                <strong class="text-dark">Aysel Kərimova</strong> yeni bir kitab sifarişi verdi.
+                                <span class="text-muted d-block fs-8">15 dəq əvvəl</span>
+                            </div>
+                        </div>
+
+                        <div class="mb-0" style="position: relative;">
+                            <div style="position: absolute; left: -26px; top: 3px; width: 10px; height: 10px; border-radius: 50%; background-color: #ffc107;"></div>
+                            <div class="fs-7">
+                                <strong class="text-dark">Ramil Qasımov</strong> platformaya ilk dəfə qeydiyyatdan keçdi.
+                                <span class="text-muted d-block fs-8">1 saat əvvəl</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Gəlir və Satış Trendi (Line Chart)
+        const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctxRevenue, {
+            type: 'line',
+            data: {
+                labels: ['Dek', 'Yan', 'Fev', 'Mar', 'Apr', 'May'], // Backend-dən gələcək aylar
+                datasets: [
+                    {
+                        label: 'Kurs Gəliri (₼)',
+                        data: [2200, 3100, 4200, 3800, 5100, 5800], // Backend-dən gələcək datalar
+                        borderColor: '#0d6efd',
+                        backgroundColor: 'rgba(13, 110, 253, 0.05)',
+                        fill: true,
+                        tension: 0.3
+                    },
+                    {
+                        label: 'Kitab Gəliri (₼)',
+                        data: [500, 800, 1100, 950, 1300, 1450], // Backend-dən gələcək datalar
+                        borderColor: '#0dcaf0',
+                        backgroundColor: 'transparent',
+                        fill: false,
+                        tension: 0.3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'top' }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        // 2. Kursların Payı (Pie/Doughnut Chart)
+        const ctxCourses = document.getElementById('coursesPieChart').getContext('2d');
+        new Chart(ctxCourses, {
+            type: 'doughnut',
+            data: {
+                labels: ['Java Spring Boot', 'UI/UX Design', 'C# Core', 'Digər'],
+                datasets: [{
+                    data: [55, 25, 12, 8], // Kursların satış faizləri və ya sayları
+                    backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#6c757d'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+
+</main>
+</body>
+</html>

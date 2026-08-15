@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Video Dersler</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Video Dersler</h1>
+        <a th:href="@{/dashboard/video-lessons/create}"
+           class="btn btn-primary btn-sm shadow-sm">
+            <i class="fas fa-plus fa-sm text-white-50"></i>
+            Yeni Video Ders
+        </a>
+    </div>
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">Butun Video Dersler</h6>
+        </div>
+
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" width="100%" cellspacing="0">
+
+                    <thead>
+                    <tr>
+                        <th>Basliq</th>
+                        <th>Kurs</th>
+                        <th>Sira</th>
+                        <th>VIP</th>
+                        <th>Video</th>
+                        <th>Emeliyyat</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="lesson : ${lessons}">
+                        <td th:text="${lesson.title}"></td>
+                        <td th:text="${lesson.courseName != null ? lesson.courseName : '-'}"></td>
+                        <td th:text="${lesson.orderIndex}"></td>
+                        <td>
+                            <span th:if="${lesson.vipOnly}" class="badge badge-warning">VIP</span>
+                            <span th:unless="${lesson.vipOnly}" class="badge badge-success">Pulsuz</span>
+                        </td>
+                        <td>
+                            <a th:if="${lesson.videoPath != null}" th:href="@{${lesson.videoPath}}" target="_blank">
+                                <i class="fas fa-video"></i> Bax
+                            </a>
+                            <span th:unless="${lesson.videoPath != null}" class="text-muted">Yuklenmeyib</span>
+                        </td>
+                        <td>
+                            <a th:href="@{|/dashboard/video-lessons/update/${lesson.id}|}"
+                               class="btn btn-warning btn-sm">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a th:href="@{|/dashboard/video-lessons/delete/${lesson.id}|}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Bu video dersi silmek isteyirsiniz?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

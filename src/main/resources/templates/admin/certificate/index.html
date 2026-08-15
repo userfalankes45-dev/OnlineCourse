@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Sertifikat İdarəetmə Paneli</title>
+</head>
+<body>
+<main layout:fragment="content" class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-0 text-dark">Sertifikat İdarəetməsi</h4>
+            <p class="text-muted small mb-0">Sistemdəki sertifikatların siyahısı və tənzimlənməsi</p>
+        </div>
+        <a th:href="@{/dashboard/certificates/create}" class="btn btn-primary d-flex align-items-center gap-2 shadow-sm">
+            <i class="bi bi-patch-check-fill"></i> Yeni Sertifikat Ver
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 text-nowrap">
+                    <thead class="table-light text-uppercase fs-7 opacity-75">
+                    <tr>
+                        <th class="ps-4" style="width: 70px;">ID</th>
+                        <th>Sertifikat Nömrəsi</th>
+                        <th>Tələbə</th>
+                        <th>Kurs</th>
+                        <th>Nəticə (Bal)</th>
+                        <th>Verilmə Tarixi</th>
+                        <th class="pe-4 text-end" style="width: 120px;">Əməliyyatlar</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="certificate : ${certificates}">
+                        <td class="ps-4 fw-bold text-muted" th:text="${certificate.id}">#1</td>
+                        <td class="fw-semibold text-primary" th:text="${certificate.certificateNumber}">CS-2026-X9R</td>
+                        <td th:text="${certificate.studentName + ' ' + certificate.studentSurname}">Həsən Məmmədov</td>
+                        <td>
+                            <span class="badge bg-light text-dark border rounded-pill px-2 py-1" th:text="${certificate.courseName}">Programming</span>
+                        </td>
+                        <td class="fw-bold text-success" th:text="${certificate.score + '%'}">95%</td>
+                        <td class="text-muted small" th:text="${certificate.issueDate}">24.05.2026</td>
+                        <td class="pe-4 text-end">
+                            <div class="btn-group">
+                                <a th:href="@{/dashboard/certificates/update/{id}(id=${certificate.id})}" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1">
+                                    <i class="bi bi-pencil-square"></i> Redaktə
+                                </a>
+                                <a th:href="@{/dashboard/certificates/delete/{id}(id=${certificate.id})}"
+                                   onclick="return confirm('Bu sertifikatı silmək istədiyinizdən əminsiniz?')"
+                                   class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1">
+                                    <i class="bi bi-trash3-fill"></i> Sil
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

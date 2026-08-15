@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Yeni Qaib Qeydi</title>
+</head>
+
+<body>
+
+<main layout:fragment="content" class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-0 text-dark">Yeni Qaib Qeydi</h4>
+            <p class="text-muted small mb-0">Tələbə üçün qaib qeydi əlavə edin</p>
+        </div>
+        <a th:href="@{/dashboard/attendances}" class="btn btn-outline-secondary d-flex align-items-center gap-2">
+            <i class="bi bi-arrow-left"></i> Geri
+        </a>
+    </div>
+
+    <!-- KURS SEÇİMİ -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-3">
+            <form method="get" th:action="@{/dashboard/attendances/create}" class="row g-2 align-items-center">
+                <label class="col-12 col-md-2 fw-semibold text-dark mb-0">1. Kursu seçin</label>
+                <div class="col-12 col-md-7">
+                    <select name="courseId" class="form-select">
+                        <option value="">Kurs seçin</option>
+                        <option th:each="c : ${courses}"
+                                th:value="${c.id}"
+                                th:text="${c.name}"
+                                th:selected="${c.id == selectedCourseId}"></option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-3">
+                    <button type="submit" class="btn btn-secondary w-100">Tələbələri Göstər</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- QAIB FORMU -->
+    <div class="card border-0 shadow-sm" th:if="${selectedCourseId != null}">
+        <div class="card-body p-4">
+            <h6 class="fw-semibold text-dark mb-3">2. Qaib məlumatları</h6>
+
+            <div class="alert alert-warning small" th:if="${#lists.isEmpty(students)}">
+                Sistemdə hələ heç bir qeydiyyatlı istifadəçi (tələbə) tapılmadı.
+            </div>
+
+            <form method="post" th:action="@{/dashboard/attendances/create}" th:object="${attendance}"
+                  th:if="${!#lists.isEmpty(students)}">
+
+                <input type="hidden" name="courseId" th:value="${selectedCourseId}">
+
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label class="form-label small text-muted fw-semibold">Tələbə</label>
+                        <select name="studentId" class="form-select" required>
+                            <option value="">Tələbə seçin</option>
+                            <option th:each="s : ${students}"
+                                    th:value="${s.id}"
+                                    th:text="${s.fullName + ' (' + s.email + ')'}"></option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <label class="form-label small text-muted fw-semibold">Tarix</label>
+                        <input type="date" name="date" class="form-control" required>
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small text-muted fw-semibold">Dərs Mövzusu</label>
+                        <input type="text" name="lessonTopic" class="form-control" placeholder="Məsələn: Spring Boot - Controller">
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label small text-muted fw-semibold">Qeyd</label>
+                        <textarea name="note" class="form-control" rows="2" placeholder="İstəyə bağlı qeyd"></textarea>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="excused" name="excused" value="true">
+                            <label class="form-check-label" for="excused">Üzürlü qaib</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 d-flex justify-content-end gap-2">
+                    <a th:href="@{/dashboard/attendances}" class="btn btn-outline-secondary">Ləğv et</a>
+                    <button type="submit" class="btn btn-primary">Yadda Saxla</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

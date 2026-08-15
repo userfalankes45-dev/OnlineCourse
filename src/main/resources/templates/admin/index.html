@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">
+        Dashboard
+    </title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container mt-5">
+
+        <div class="card shadow-lg border-0">
+
+            <div class="card-body text-center">
+
+                <h1 class="display-4 text-primary mb-4">
+                    Xoş Gəlmisiniz
+                </h1>
+
+                <h3 class="mb-3">
+                    Backend by <strong>Rafiq Məmmədov</strong><br>
+                    Frontend by <strong>AI</strong>
+                </h3>
+
+                <p class="lead">
+                    Bu admin paneli kursların, müəllimlərin və tələbələrin
+                    idarə olunması üçün hazırlanmışdır.
+                </p>
+
+                <hr>
+
+                <h5 class="mb-4">
+                    Java • Spring Boot • PostgreSQL • Thymeleaf
+                </h5>
+
+                <!-- Instagram -->
+                <a href="https://instagram.com/fewer_006"
+                   target="_blank"
+                   class="text-dark"
+                   style="font-size:22px; text-decoration:none;">
+
+                    <i class="fab fa-instagram" style="color:#E1306C;"></i>
+                    @fewer_006
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

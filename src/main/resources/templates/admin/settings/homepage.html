@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">
+        Homepage Settings
+    </title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container-fluid py-4">
+
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Homepage Settings</h2>
+                <p class="text-muted mb-0">
+                    Choose the featured course and teacher shown on the homepage.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body p-4">
+
+                        <div class="text-center mb-4">
+
+                            <img src="https://ui-avatars.com/api/?name=Admin&background=0D6EFD&color=fff"
+                                 class="rounded-circle mb-3"
+                                 width="90"
+                                 height="90"
+                                 alt="Admin">
+
+                            <h5 class="fw-bold mb-1">Admin Panel</h5>
+
+                            <p class="text-muted small mb-0">
+                                Online Course Platform
+                            </p>
+
+                        </div>
+
+                        <div class="list-group list-group-flush">
+
+                            <a th:href="@{/dashboard/settings}"
+                               class="list-group-item list-group-item-action border-0 rounded-3 mb-2">
+
+                                <i class="fas fa-cog me-2"></i>
+                                General Settings
+                            </a>
+
+                            <a th:href="@{/dashboard/settings/profile}"
+                               class="list-group-item list-group-item-action border-0 rounded-3 mb-2">
+
+                                <i class="fas fa-user me-2"></i>
+                                Profile Settings
+                            </a>
+
+                            <a th:href="@{/dashboard/settings/payment}"
+                               class="list-group-item list-group-item-action border-0 rounded-3 mb-2">
+
+                                <i class="fas fa-credit-card me-2"></i>
+                                Payment Settings
+                            </a>
+
+                            <a th:href="@{/dashboard/settings/security}"
+                               class="list-group-item list-group-item-action border-0 rounded-3 mb-2">
+
+                                <i class="fas fa-shield-alt me-2"></i>
+                                Security Settings
+                            </a>
+
+                            <a th:href="@{/dashboard/settings/homepage}"
+                               class="list-group-item list-group-item-action border-0 rounded-3 active">
+
+                                <i class="fas fa-home me-2"></i>
+                                Homepage Settings
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Content -->
+            <div class="col-lg-9">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-header bg-white border-0 pt-4 px-4">
+
+                        <h5 class="fw-bold mb-1">
+                            Featured Content
+                        </h5>
+
+                        <p class="text-muted small mb-0">
+                            Select the course and teacher displayed on the homepage.
+                        </p>
+
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <form th:action="@{/dashboard/settings/homepage}" method="post">
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Önə çıxan kurs</label>
+                                <select name="courseId" class="form-select">
+                                    <option value="">-- Seçilməyib --</option>
+                                    <option th:each="course : ${courses}"
+                                            th:value="${course.id}"
+                                            th:text="${course.name}"
+                                            th:selected="${home.featuredCourse != null and home.featuredCourse.id == course.id}">
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-bold">Önə çıxan müəllimlər</label>
+                                <p class="text-muted small mb-2">İstədiyiniz sayda müəllim seçə bilərsiniz.</p>
+                                <div class="row">
+                                    <div class="col-md-6" th:each="teacher : ${teachers}">
+                                        <div class="form-check mb-2">
+                                            <input class="form-check-input" type="checkbox"
+                                                   name="teacherIds"
+                                                   th:value="${teacher.id}"
+                                                   th:id="${'teacher-' + teacher.id}"
+                                                   th:checked="${home.featuredTeachers != null and #lists.contains(home.featuredTeachers.![id], teacher.id)}">
+                                            <label class="form-check-label" th:for="${'teacher-' + teacher.id}"
+                                                   th:text="${teacher.name + ' ' + teacher.surname}">
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">Saxla</button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">Yeni Məhsul</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <div class="mb-4">
+        <h1 class="h3 text-light fw-bold">Yeni Məhsul Əlavə Et</h1>
+        <p class="text-secondary small">Mağaza üçün kitab və ya digər vəsait əlavə edin.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card bg-dark border-0 shadow-lg" style="border-radius: 15px; background-color: #1e2227 !important;">
+                <div class="card-body p-4">
+                    <form th:action="@{/dashboard/shop-products/create}" method="post" enctype="multipart/form-data">
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label text-secondary small fw-bold">MƏHSUL ADI</label>
+                                <input type="text" name="name" class="form-control bg-secondary text-white border-0"
+                                       placeholder="Məs: Java Əsasları Dərsliyi" style="background-color: #2d3238 !important;" required>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label text-secondary small fw-bold">KATEQORİYA</label>
+                                <input type="text" name="category" class="form-control bg-secondary text-white border-0"
+                                       placeholder="Məs: Kitab, Dəftər, Vəsait" style="background-color: #2d3238 !important;">
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label text-secondary small fw-bold">QİYMƏT (₼)</label>
+                                <input type="number" step="0.01" name="price" class="form-control bg-secondary text-white border-0"
+                                       placeholder="Məs: 15.00" style="background-color: #2d3238 !important;" required>
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label text-secondary small fw-bold">ENDİRİMLİ QİYMƏT (₼)</label>
+                                <input type="number" step="0.01" name="discountPrice" class="form-control bg-secondary text-white border-0"
+                                       placeholder="Boş buraxsanız endirim olmayacaq" style="background-color: #2d3238 !important;">
+                            </div>
+
+                            <div class="col-md-4 mb-4">
+                                <label class="form-label text-secondary small fw-bold">STOK SAYI</label>
+                                <input type="number" name="quantity" class="form-control bg-secondary text-white border-0"
+                                       placeholder="Məs: 50" style="background-color: #2d3238 !important;">
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-secondary small fw-bold">MƏHSUL ŞƏKLİ</label>
+                            <div class="p-3 border-2 border-dashed border-secondary rounded text-center"
+                                 style="border-style: dashed !important; background-color: #252a30;">
+                                <i class="fas fa-cloud-upload-alt fa-2x text-primary mb-2"></i>
+                                <input type="file" name="image" class="form-control bg-transparent text-secondary border-0 shadow-none">
+                                <p class="text-muted small mb-0 mt-2">JPG, PNG və ya WEBP (Max: 2MB)</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-secondary small fw-bold">QISA TƏSVİR</label>
+                            <input type="text" name="shortDescription" class="form-control bg-secondary text-white border-0"
+                                   placeholder="Kart üzərində görünəcək qısa cümlə" style="background-color: #2d3238 !important;">
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-secondary small fw-bold">ƏTRAFLI TƏSVİR</label>
+                            <textarea name="description" class="form-control bg-secondary text-white border-0" rows="5"
+                                      placeholder="Məhsul haqqında ətraflı məlumat..."
+                                      style="background-color: #2d3238 !important; resize: none;"></textarea>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input bg-secondary border-0" type="checkbox" name="active" role="switch" checked id="activeSwitch">
+                                <label class="form-check-label text-light ms-2" for="activeSwitch">Mağazada aktiv göstərilsin</label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end mt-5 border-top border-secondary pt-3">
+                            <a th:href="@{/dashboard/shop-products}" class="btn btn-link text-secondary text-decoration-none me-3">
+                                <i class="fas fa-times me-1"></i> Ləğv et
+                            </a>
+                            <button type="submit" class="btn btn-primary px-5 rounded-pill shadow">
+                                <i class="fas fa-save me-2"></i> Yadda Saxla
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card bg-info border-0 shadow-sm opacity-75" style="border-radius: 15px; background: linear-gradient(45deg, #0d6efd, #0dcaf0);">
+                <div class="card-body text-white p-4">
+                    <h5 class="fw-bold"><i class="fas fa-lightbulb me-2"></i> İpucu</h5>
+                    <p class="small mb-0">
+                        Endirimli qiymət daxil etsəniz, mağaza səhifəsində köhnə qiymət üstündən xətt çəkilərək endirim faizi avtomatik göstəriləcək.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

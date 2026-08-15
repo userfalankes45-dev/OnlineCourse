@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">
+        Muellim Paneli
+    </title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container-fluid mt-4">
+
+        <h1 class="h3 mb-4 text-gray-800">
+            Xos gelmisiniz,
+            <span th:text="${currentUser != null ? currentUser.firstname + ' ' + currentUser.lastname : ''}"></span>
+        </h1>
+
+        <div class="row">
+
+            <div class="col-xl-4 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Kurslarim
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${courseCount}">0</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-book-open fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-xl-4 col-md-6 mb-4">
+                <div class="card border-left-warning shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                                    Oxunmamis Mesajlar
+                                </div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800" th:text="${unreadMessages}">0</div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-envelope fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="card shadow mb-4">
+            <div class="card-header py-3">
+                <h6 class="m-0 font-weight-bold text-primary">Suretli Kecidler</h6>
+            </div>
+            <div class="card-body">
+                <div class="row">
+
+                    <div class="col-md-4 mb-3">
+                        <a href="/dashboard/courses" class="btn btn-outline-primary btn-block py-3">
+                            <i class="fas fa-book-open mr-2"></i>
+                            Kurslarim
+                        </a>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <a href="/dashboard/live-classes" class="btn btn-outline-success btn-block py-3">
+                            <i class="fas fa-video mr-2"></i>
+                            Video Ders Elave Et
+                        </a>
+                    </div>
+
+                    <div class="col-md-4 mb-3">
+                        <a href="/dashboard/messages" class="btn btn-outline-warning btn-block py-3">
+                            <i class="fas fa-comments mr-2"></i>
+                            Mesajlar
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

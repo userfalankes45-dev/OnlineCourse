@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Video Dərslər</title>
+    <style>
+        .video-card {
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        .video-card:hover { transform: translateY(-5px); }
+        .video-thumb-wrapper {
+            position: relative;
+            height: 200px;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Kilidli (VIP) Şablon Vizualı */
+        .locked-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            z-index: 2;
+        }
+        .badge-vip {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            z-index: 3;
+        }
+        .badge-free {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #10b981;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 20px;
+            z-index: 3;
+        }
+    </style>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <div class="container py-5 my-4">
+        <!-- Banner / VIP elanı (İstifadəçi VIP deyilsə və ya status teyin edilmeyibse gorunur) -->
+        <div class="row mb-5" th:if="${!(isVipUser ?: false)}">
+            <div class="col-12">
+                <div class="p-4 p-md-5 rounded-4 text-white d-flex flex-column flex-md-row justify-content-between align-items-center"
+                     style="background: linear-gradient(135deg, #4f46e5 0%, #1e1b4b 100%);">
+                    <div class="mb-3 mb-md-0">
+                        <h2 class="fw-bold m-0"><i class="fa-solid fa-crown text-warning me-2"></i> Bütün Video Dərslərə Giriş Əldə Et!</h2>
+                        <p class="m-0 text-white-50 mt-1">Siz hazırda pulsuz rejimdəsiniz. VIP abunəlik alaraq 100+ eksklüziv video dərsi izləyə bilərsiniz.</p>
+                    </div>
+                    <a href="/pricing" class="btn btn-warning btn-lg fw-bold px-4 text-nowrap">
+                        VIP-yə Keç <i class="fa-solid fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-title text-center mb-5">
+            <h4 class="text-primary fw-bold text-uppercase">Video Kitabxana</h4>
+            <h1 class="fw-bold">Mövcud Video Dərslər</h1>
+        </div>
+
+        <!-- Video Kartları Şəbəkəsi -->
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6 col-12" th:each="lesson : ${lessons}">
+                <div class="video-card h-100 d-flex flex-column justify-content-between">
+
+                    <div class="video-thumb-wrapper">
+                        <!-- VIP / Pulsuz Nişanı -->
+                        <span class="badge-vip" th:if="${lesson.vipOnly}"><i class="fa-solid fa-crown me-1"></i> VIP</span>
+                        <span class="badge-free" th:if="${!lesson.vipOnly}">PULSUZ</span>
+
+                        <!-- Ssenari 1: Video VIP-dir və İstifadəçi VIP DEYİL (KİLİDLİ) -->
+                        <div class="locked-overlay" th:if="${lesson.vipOnly and !(isVipUser ?: false)}">
+                            <i class="fa-solid fa-lock fa-2x mb-2 text-warning"></i>
+                            <h6 class="fw-bold mb-1">Eksklüziv VIP Məzmun</h6>
+                            <p class="small text-white-50 mb-3">Bu videonu izləmək üçün VIP abunəlik tələb olunur.</p>
+                            <a href="/pricing" class="btn btn-sm btn-warning fw-bold">VIP Al</a>
+                        </div>
+
+                        <!-- Ssenari 2: Video Açıqdır (Ya VIP-dir, ya da İstifadəçi VIP-dir) -->
+                        <a th:if="${!lesson.vipOnly or (isVipUser ?: false)}"
+                           th:attr="onclick=|openVideoModal('${lesson.videoPath}')|"
+                           href="javascript:void(0);"
+                           class="btn btn-light rounded-circle p-3 shadow">
+                            <i class="fa-solid fa-play text-primary fs-4"></i>
+                        </a>
+                    </div>
+
+                    <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="fw-bold mb-2" th:text="${lesson.title}">Lesson Title</h5>
+                            <p class="text-muted small m-0" th:text="${lesson.courseName != null ? lesson.courseName : ''}">Kurs Adı</p>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-primary" th:if="${!lesson.vipOnly or (isVipUser ?: false)}">
+                                <i class="fa-solid fa-circle-check me-1 text-success"></i> İzləməyə Hazırdır
+                            </span>
+                            <span class="small fw-semibold text-muted" th:if="${lesson.vipOnly and !(isVipUser ?: false)}">
+                                <i class="fa-solid fa-lock me-1"></i> Məhdud Giriş
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div class="modal fade" id="yourVideoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-dark">
+                <div class="modal-header border-0">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" onclick="closeVideoModalFallback()"></button>
+                </div>
+                <div class="modal-body p-0" id="videoModalContent">
+                    <!-- video/iframe buraya JS ilə inject olunacaq -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openVideoModal(videoPath) {
+            var container = document.getElementById("videoModalContent");
+
+            if (!videoPath) return;
+
+            // 1. Əgər YouTube linkidirsə
+            if (videoPath.includes("youtube.com") || videoPath.includes("youtu.be")) {
+                var videoId = "";
+                if (videoPath.includes("v=")) {
+                    videoId = videoPath.split("v=")[1].split("&")[0];
+                } else if (videoPath.includes("youtu.be/")) {
+                    videoId = videoPath.split("youtu.be/")[1].split("?")[0];
+                }
+
+                var embedUrl = "https://www.youtube.com/embed/" + videoId + "?autoplay=1";
+                container.innerHTML = `<iframe width="100%" height="450" src="${embedUrl}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+            }
+            // 2. Əgər Local MP4 faylıdırsa (uploads qovluğundan)
+            else {
+                var fullUrl = videoPath.startsWith("http") ? videoPath : window.location.origin + (videoPath.startsWith("/") ? "" : "/") + videoPath;
+
+                container.innerHTML = `
+                    <video controls autoplay width="100%" height="450" style="object-fit: contain; background: #000;">
+                        <source src="${fullUrl}" type="video/mp4">
+                        Brauzeriniz video pleyeri dəstəkləmir.
+                    </video>`;
+            }
+
+            // Modalı göstər (Bootstrap 5 varsa "bootstrap" obyekti, yoxsa jQuery/Bootstrap 4)
+            if (typeof bootstrap !== 'undefined' && bootstrap.Modal) {
+                var modalEl = document.getElementById('yourVideoModal');
+                var modalInstance = bootstrap.Modal.getOrCreateInstance(modalEl);
+                modalInstance.show();
+            } else if (typeof $ !== 'undefined') {
+                $('#yourVideoModal').modal('show');
+            } else {
+                console.error("Nə Bootstrap 5, nə də jQuery/Bootstrap 4 tapılmadı. Modal göstərilə bilmədi.");
+            }
+        }
+
+        function closeVideoModalFallback() {
+            // Modal bağlananda videonu dayandırmaq üçün (memory/performance)
+            var container = document.getElementById("videoModalContent");
+            if (container) container.innerHTML = "";
+        }
+    </script>
+
+</main>
+</body>
+</html>

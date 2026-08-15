@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:sec="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+<head>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <section class="login_register section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3 col-xs-12">
+                    <div class="login">
+                        <h4 class="login_register_title">Təsdiq kodunu daxil edin</h4>
+                        <p>Email ünvanınıza göndərilən 6 rəqəmli kodu daxil edin.</p>
+
+                        <p th:if="${error}" th:text="${error}" style="color:red;"></p>
+                        <p th:if="${info}" th:text="${info}" style="color:green;"></p>
+
+                        <form method="post" action="/login/verify-2fa">
+                            <div class="form-group">
+                                <label for="code">Kod</label>
+                                <input type="text" id="code" class="form-control requiredField input-label" name="code" maxlength="6">
+                            </div>
+                            <div class="form-group col-lg-12">
+                                <button class="btn_one" type="submit">Təsdiqlə</button>
+                            </div>
+                        </form>
+
+                        <form method="post" action="/login/verify-2fa/resend" style="margin-top: 20px;">
+                            <button class="btn_one" type="submit">Kodu yenidən göndər</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>

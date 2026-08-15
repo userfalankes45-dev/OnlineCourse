@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>VIP Abunəlik Paketləri</title>
+    <style>
+        .pricing-card {
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.08);
+        }
+        .pricing-card.featured {
+            border: 2px solid #4f46e5;
+            box-shadow: 0 15px 30px rgba(79, 70, 229, 0.15);
+        }
+        .popular-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: #4f46e5;
+            color: #fff;
+            padding: 4px 40px;
+            transform: rotate(45deg);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+        .price-val {
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .price-period {
+            color: #64748b;
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <div class="container py-5 my-4">
+
+        <!-- Səhifə Başlığı -->
+        <div class="section-title text-center mb-5">
+            <h4 class="text-primary fw-bold text-uppercase">VIP Üzvlük</h4>
+            <h1 class="fw-bold">Sizə Uyğun Abunəlik Paketini Seçin</h1>
+            <p class="text-muted col-lg-6 mx-auto mt-2">VIP abunəçi olaraq platformadakı bütün premium video dərslərə və eksklüziv tədris materiallarına məhdudiyyətsiz baxış əldə edin.</p>
+        </div>
+
+        <!-- Qiymət Kartları -->
+        <div class="row g-4 align-items-center justify-content-center">
+
+            <div th:if="${#lists.isEmpty(plans)}" class="col-12 text-center text-muted py-5">
+                Hazırda aktiv VIP plan yoxdur.
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-12" th:each="plan, iterStat : ${plans}">
+                <div class="pricing-card p-4 p-xl-5 h-100 d-flex flex-column justify-content-between"
+                     th:classappend="${iterStat.index == 1} ? ' featured' : ''">
+
+                    <div class="popular-badge" th:if="${iterStat.index == 1}">Ən Çox Seçilən</div>
+
+                    <div>
+                        <h4 class="fw-bold mb-2" th:classappend="${iterStat.index == 1} ? 'text-primary' : 'text-dark'" th:text="${plan.name}">Plan Adı</h4>
+                        <p class="text-muted small" th:text="${plan.description}">Təsvir</p>
+
+                        <div class="my-4">
+                            <span class="price-val" th:classappend="${iterStat.index == 1} ? 'text-primary' : ''" th:text="${#numbers.formatDecimal(plan.price, 1, 'POINT', 0, 'COMMA')}">19</span><span class="fs-4 fw-bold" th:classappend="${iterStat.index == 1} ? 'text-primary' : ''"> AZN</span>
+                            <span class="price-period" th:text="'/ ' + ${plan.durationInMonths} + ' ay'">/ 1 ay</span>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <ul class="list-unstyled text-start mb-4">
+                            <li class="mb-3" th:classappend="${!plan.fullVideoAccess} ? 'text-muted' : ''">
+                                <i class="fa-solid me-2" th:classappend="${plan.fullVideoAccess} ? 'fa-circle-check text-success' : 'fa-circle-xmark'"></i>
+                                Bütün video dərslərə tam giriş
+                            </li>
+                            <li class="mb-3" th:classappend="${!plan.hdQuality} ? 'text-muted' : ''">
+                                <i class="fa-solid me-2" th:classappend="${plan.hdQuality} ? 'fa-circle-check text-success' : 'fa-circle-xmark'"></i>
+                                Yüksək keyfiyyətli (HD) dərslər
+                            </li>
+                            <li class="mb-3" th:classappend="${!plan.mobileAndDesktopSupport} ? 'text-muted' : ''">
+                                <i class="fa-solid me-2" th:classappend="${plan.mobileAndDesktopSupport} ? 'fa-circle-check text-success' : 'fa-circle-xmark'"></i>
+                                Mobil və desktop dəstəyi
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a th:href="@{/checkout/{id}(id=${plan.id})}"
+                       class="btn btn-lg w-100 rounded-pill fw-bold"
+                       th:classappend="${iterStat.index == 1} ? 'btn-primary shadow' : 'btn-outline-primary'"
+                       th:text="${plan.name} + ' Qoşul'">Qoşul</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FAQ və ya Əlavə Qeyd -->
+        <div class="mt-5 pt-4 text-center">
+            <p class="text-muted">
+                <i class="fa-solid fa-shield-halved text-primary me-1"></i>
+                Ödənişlər tam təhlükəsizdir. İstədiyiniz zaman abunəliyi ləğv edə bilərsiniz.
+            </p>
+        </div>
+
+    </div>
+
+</main>
+</body>
+</html>

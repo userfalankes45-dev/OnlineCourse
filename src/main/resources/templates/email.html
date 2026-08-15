@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qeydiyyat Təsdiqi</title>
+    <style>
+        /* Custom resets for email clients */
+        body { margin: 0; padding: 0; background-color: #f8f9fa; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+        table { border-collapse: collapse; }
+        a { text-decoration: none; color: #0d6efd; }
+
+        /* Bootstrap-inspired utility classes adapted for email */
+        .container { width: 100%; max-width: 600px; margin: 0 auto; background-color: #ffffff; }
+        .p-4 { padding: 1.5rem !important; }
+        .p-5 { padding: 3rem !important; }
+        .pb-0 { padding-bottom: 0 !important; }
+        .text-center { text-align: center !important; }
+        .text-end { text-align: right !important; }
+        .text-muted { color: #6c757d !important; }
+        .text-success { color: #198754 !important; }
+        .fw-bold { font-weight: 700 !important; }
+        .border-top { border-top: 1px solid #dee2e6 !important; }
+        .bg-light { background-color: #f8f9fa !important; }
+
+        /* Button styling */
+        .btn-primary {
+            background-color: #0d6efd;
+            color: #ffffff !important;
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            font-weight: 500;
+            border-radius: 0.375rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="#f8f9fa">
+    <tr>
+        <td align="center" style="padding: 20px 0;">
+
+            <table role="presentation" class="container" cellspacing="0" cellpadding="0" border="0" style="border: 1px solid #dee2e6; border-radius: 0.5rem; overflow: hidden;">
+
+                <tr>
+                    <td class="p-4 text-center" style="background-color: #212529;">
+                        <h1 style="color: #ffffff; margin: 0; font-size: 24px; letter-spacing: 1px;">ONLINE COURSE</h1>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="p-5 pb-0 text-center">
+                        <div style="font-size: 48px; margin-bottom: 10px;">🎉</div>
+                        <h2 style="margin: 0 0 10px 0; color: #212529;">Qeydiyyatınız Uğurludur!</h2>
+                        <p class="text-muted" style="margin: 0; font-size: 16px;">
+                            Xoş gəldiniz, <strong>[[${firstname}]] [[${lastname}]]</strong>! Kurs platformamızda qeydiyyatınız uğurla tamamlandı.
+                        </p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="p-4">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 20px;">
+                            <tr>
+                                <td>
+                                    <p class="text-muted" style="margin: 0 5px 0 0; font-size: 14px;">Qeydiyyat Metodu</p>
+                                    <p class="fw-bold" style="margin: 0; font-size: 16px; color: #212529;">E-mail vasitəsilə</p>
+                                </td>
+                                <td class="text-end">
+                                    <p class="text-muted" style="margin: 0; font-size: 14px;">Tarix</p>
+                                    <p class="fw-bold" style="margin: 0; font-size: 16px; color: #212529;">16 May, 2026</p>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                            <tr>
+                                <td class="text-center" style="padding: 10px 0 20px 0;">
+                                    <a th:href="@{http://localhost:8080/api/v1/auth/confirm(token=${token})}" class="btn-primary">Hesabımı Təsdiqlə</a>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="p-4 border-top">
+                        <h3 style="margin: 0 0 15px 0; font-size: 18px; color: #212529;">Hesab Məlumatları</h3>
+
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin-bottom: 15px;">
+                            <tr>
+                                <td>
+                                    <p class="fw-bold" style="margin: 0; font-size: 15px; color: #212529;">İstifadəçi E-maili:</p>
+                                    <p class="text-muted" style="margin: 5px 0 0 0; font-size: 14px;">[[${email}]]</p>
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="p-4 bg-light border-top">
+                        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="font-size: 14px; color: #212529;">
+                            <tr>
+                                <td style="padding-bottom: 8px; line-height: 1.5;" class="text-muted">
+                                    Zəhmət olmasa yuxarıdakı "Hesabımı Təsdiqlə" düyməsinə klikləyərək qeydiyyat prosesini tamamlayın. Linkin etibarlılıq müddəti məhduddur.
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="p-4 text-center bg-light border-top" style="font-size: 12px; color: #6c757d;">
+                        <p style="margin: 0 0 10px 0;">Əgər hər hansı bir sualınız varsa, bu emailə cavab yaza bilərsiniz: <a href="mailto:support@onlinecourse.com">support@onlinecourse.com</a></p>
+                        <p style="margin: 0;">&copy; 2026 OnlineCourse Inc. Bütün hüquqlar qorunur.</p>
+                    </td>
+                </tr>
+
+            </table></td>
+    </tr>
+</table></body>
+</html>

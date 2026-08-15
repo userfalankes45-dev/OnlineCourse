@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Mağaza Məhsulları</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 text-light">Mağaza Məhsulları</h1>
+            <p class="text-secondary mb-0">Mağazada satılan kitab və vəsaitləri idarə edin</p>
+        </div>
+
+        <a href="/dashboard/shop-products/create" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>
+            Yeni Məhsul
+        </a>
+    </div>
+
+    <div class="card bg-dark border-0 shadow-lg">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Şəkil</th>
+                        <th>Ad</th>
+                        <th>Kateqoriya</th>
+                        <th>Qiymət</th>
+                        <th>Say</th>
+                        <th>Status</th>
+                        <th>Əməliyyatlar</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(products)}">
+                        <td colspan="8" class="text-center text-secondary py-4">
+                            Hələ heç bir məhsul yaradılmayıb
+                        </td>
+                    </tr>
+
+                    <tr th:each="product : ${products}">
+                        <td th:text="${product.id}">1</td>
+
+                        <td>
+                            <img th:if="${product.image != null}" th:src="${product.image}"
+                                 style="width:45px;height:45px;object-fit:cover;border-radius:8px;">
+                            <i th:if="${product.image == null}" class="fas fa-book text-secondary fa-lg"></i>
+                        </td>
+
+                        <td th:text="${product.name}">Kitab Adı</td>
+
+                        <td>
+                            <span class="badge bg-info" th:text="${product.category != null ? product.category : '—'}">Kateqoriya</span>
+                        </td>
+
+                        <td>
+                            <span th:text="${#numbers.formatDecimal(product.price, 1, 'POINT', 2, 'COMMA')} + ' ₼'">0.00 ₼</span>
+                            <br th:if="${product.discountPrice != null}">
+                            <small th:if="${product.discountPrice != null}" class="text-success"
+                                   th:text="'Endirimli: ' + ${#numbers.formatDecimal(product.discountPrice, 1, 'POINT', 2, 'COMMA')} + ' ₼'"></small>
+                        </td>
+
+                        <td th:text="${product.quantity}">0</td>
+
+                        <td>
+                            <span th:if="${product.active}" class="badge bg-success">Aktiv</span>
+                            <span th:unless="${product.active}" class="badge bg-secondary">Deaktiv</span>
+                        </td>
+
+                        <td>
+                            <a th:href="@{/dashboard/shop-products/update/{id}(id=${product.id})}"
+                               class="btn btn-sm btn-outline-warning">
+                                <i class="fas fa-edit"></i>
+                            </a>
+
+                            <a th:href="@{/dashboard/shop-products/delete/{id}(id=${product.id})}"
+                               class="btn btn-sm btn-outline-danger ms-2"
+                               onclick="return confirm('Bu məhsulu silmək istədiyinizə əminsiniz?')">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

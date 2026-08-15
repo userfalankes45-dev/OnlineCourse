@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+<head>
+    <title>Haqqımızda</title>
+    <style>
+        /* About Section Modern Styles */
+        .ab_one {
+            padding: 90px 0;
+            background-color: #ffffff;
+        }
+        .ab_img {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .ab_img img {
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            object-fit: cover;
+        }
+        .wc_year {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            background: rgba(13, 110, 253, 0.95);
+            backdrop-filter: blur(10px);
+            color: #ffffff;
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(13, 110, 253, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .wc_year h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.3;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .wc_year h3 span {
+            font-size: 32px;
+            font-weight: 800;
+            display: block;
+            color: #ffffff;
+        }
+        .ab_content h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+        .ab_content p {
+            font-size: 1.05rem;
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+        .abmv {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 16px;
+            border: 1px solid #f1f5f9;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        .abmv:hover {
+            background: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border-color: #e2e8f0;
+        }
+        .abmv i {
+            font-size: 22px;
+            color: #0d6efd;
+            background: rgba(13, 110, 253, 0.1);
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        .abmv-text h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 6px;
+        }
+        .abmv-text p {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Counter Section Extra Style */
+        .stat-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: #0d6efd;
+        }
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            color: #0d6efd;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: #64748b;
+            font-weight: 600;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+<main layout:fragment="content">
+    <!-- START ABOUT US HOME ONE -->
+    <section class="ab_one">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 col-sm-12 col-xs-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.2s" data-wow-offset="0">
+                    <div class="ab_img pe-lg-3">
+                        <img src="/front/assets/images/all-img/about1.png" class="img-fluid" alt="Haqqımızda">
+                        <div class="wc_year">
+                            <h3><span>5000+</span> Məmnun Tələbə</h3>
+                        </div>
+                    </div>
+                </div><!--- END COL -->
+
+                <div class="col-lg-6 col-sm-12 col-xs-12 wow fadeInUp" data-wow-duration="1s" data-wow-delay="0.1s" data-wow-offset="0">
+                    <div class="ab_content ps-lg-2">
+                        <span class="text-primary fw-bold text-uppercase tracking-wider fs-6 d-block mb-2">Haqqımızda</span>
+                        <h2>İstənilən yerdən öyrənin, inkişaf edin və gələcəyinizi qurun.</h2>
+                        <p>Platformamız proqramlaşdırma, müasir texnologiyalar və peşəkar sahələr üzrə ən son onlayn kursları və tədris ədəbiyyatlarını tək bir məkanda birləşdirir.</p>
+
+                        <div class="abmv">
+                            <i class="fa-regular fa-lightbulb"></i>
+                            <div class="abmv-text">
+                                <h4>Arasıkəsilməz Təhsil Təcrübəsi</h4>
+                                <p>Təcrübəli təlimçilərimiz tərəfindən hazırlanmış praktiki kurslar və kitablarla biliklərinizi tətbiq edərək öyrənin.</p>
+                            </div>
+                        </div>
+
+                        <div class="abmv">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <div class="abmv-text">
+                                <h4>Sertifikat və Karyera Dəstəyi</h4>
+                                <p>Kursları uğurla bitirərək sertifikat əldə edin və real layihələrlə portfolionuzu zənginləşdirin.</p>
+                            </div>
+                        </div>
+
+                        <div class="cta_two mt-4">
+                            <a href="/course" class="btn btn-primary btn-lg rounded-pill px-4 py-3 fw-bold shadow-sm d-inline-flex align-items-center">
+                                <span>Kurslara Baxın</span>
+                                <svg class="ms-2" width="13px" height="10px" viewBox="0 0 13 10">
+                                    <path d="M1,5 L11,5" stroke="currentColor" stroke-width="2"></path>
+                                    <polyline points="8 1 12 5 8 9" fill="none" stroke="currentColor" stroke-width="2"></polyline>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div><!--- END COL -->
+            </div><!--- END ROW -->
+
+            <!-- STATS SECTION -->
+            <div class="row g-4 mt-5 pt-4">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Aktiv Kurslar</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">20+</div>
+                        <div class="stat-label">Peşəkar Təlimçi</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-label">Tələbə</div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Tədris Kitabları</div>
+                    </div>
+                </div>
+            </div><!-- END STATS SECTION -->
+
+        </div><!--- END CONTAINER -->
+    </section>
+    <!-- END ABOUT US HOME ONE -->
+</main>
+</body>
+</html>

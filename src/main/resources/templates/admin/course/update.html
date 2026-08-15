@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kursu Yenilə</title>
+    <style>
+        .form-control, .form-select {
+            color: #000000 !important;
+        }
+        .form-control::placeholder {
+            color: #6c757d !important;
+        }
+    </style>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <!-- PAGE TITLE -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 text-light mb-1">Kursu Yenilə</h1>
+            <p class="text-secondary mb-0">Kurs məlumatlarını yeniləyin</p>
+        </div>
+        <a href="/dashboard/courses" class="btn btn-outline-light">
+            <i class="fas fa-arrow-left me-2"></i> Geri Qayıt
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-lg bg-white">
+        <div class="card-body p-5">
+            <form th:action="@{/dashboard/courses/update/{id}(id=${course.id})}"
+                  method="post"
+                  enctype="multipart/form-data"
+                  class="text-dark">
+
+                <div class="row">
+
+                    <!-- COURSE NAME -->
+                    <!--
+                        th:value => mövcud kursun adını formda göstərir
+                        name="name" => CourseUpdateDto-dakı name field-inə uyğundur
+                    -->
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold">Kurs Adı</label>
+                        <input type="text"
+                               class="form-control border-secondary text-dark"
+                               name="name"
+                               th:value="${course.name}"
+                               placeholder="Java Spring Boot"
+                               required>
+                    </div>
+
+                    <!-- CATEGORY -->
+                    <!--
+                        th:each   => categories siyahısını gəz
+                        th:value  => cat.name göndərilir — service findByname() ilə tapır
+                        th:text   => istifadəçiyə göstərilən mətn
+                        th:selected => mövcud kursun category-si ilə müqayisə et
+                    -->
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold">Kateqoriya</label>
+                        <select class="form-select border-secondary text-dark" name="category">
+                            <option value="">-- Kateqoriya Seçin --</option>
+                            <option th:each="cat : ${categories}"
+                                    th:value="${cat.name}"
+                                    th:text="${cat.name}"
+                                    th:selected="${course != null and course.category != null ? course.category.name == cat.name : (course != null and course.categoryName == cat.name)}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- TOPIC COUNT (Kursda kecilecey ders sayi) -->
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold">Dərs Sayı (Kursda keçiləcək)</label>
+                        <input type="number"
+                               class="form-control border-secondary text-dark"
+                               name="topicCount"
+                               th:value="${course.topicCount}"
+                               min="0">
+                    </div>
+
+                    <!-- LESSON COUNT (Video Ders Sayi) -->
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold">Video Dərs Sayı</label>
+                        <input type="number"
+                               class="form-control border-secondary text-dark"
+                               name="lessonCount"
+                               th:value="${course.lessonCount}"
+                               min="0">
+                    </div>
+
+                    <!-- STUDENT COUNT -->
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold">Tələbə Sayı</label>
+                        <input type="number"
+                               class="form-control border-secondary text-dark"
+                               name="studentCount"
+                               th:value="${course.studentCount}"
+                               min="0">
+                    </div>
+
+                    <!-- TEACHER -->
+                    <!--
+                        name="teacherName" => CourseUpdateDto-dakı teacherName field-inə uyğundur
+                        th:each   => teachers siyahısını gəz
+                        th:value  => "Ad Soyad" formatında göndərilir
+                        th:text   => istifadəçiyə göstərilən mətn
+                        th:selected => mövcud kursun teacherName-i ilə müqayisə et
+                    -->
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold">Müəllim</label>
+                        <select class="form-select border-secondary text-dark" name="teacherName" required>
+                            <option value="">-- Müəllim Seçin --</option>
+                            <option th:each="teacher : ${teachers}"
+                                    th:value="${teacher.name + ' ' + teacher.surname}"
+                                    th:text="${teacher.name + ' ' + teacher.surname}"
+                                    th:selected="${course.teacherName == teacher.name + ' ' + teacher.surname}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- MUELLIM HESABI (dashboard/qaiblar ucun) -->
+                    <!--
+                        Bu, yuxarıdakı "Müəllim" (ictimai profil) sahəsindən fərqlidir.
+                        Burada seçilən User hesabı /dashboard/attendances-da kursun
+                        hansı müəllimə aid olduğunu müəyyən edir. Boş buraxıla bilər.
+                    -->
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold">Muellim Hesabı (Dashboard girişi üçün)</label>
+                        <select class="form-select border-secondary text-dark" name="teacherAccountId">
+                            <option value="">-- Seçilməyib --</option>
+                            <option th:each="account : ${teacherAccounts}"
+                                    th:value="${account.id}"
+                                    th:text="${account.firstname + ' ' + account.lastname + ' (' + account.email + ')'}"
+                                    th:selected="${course.teacher != null and course.teacher.id == account.id}">
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- QISA TESVIR -->
+                    <div class="col-md-12 mb-4">
+                        <label class="form-label fw-bold">Qısa Təsvir</label>
+                        <input type="text"
+                               class="form-control border-secondary text-dark"
+                               name="shortDescription"
+                               th:value="${course.shortDescription}"
+                               placeholder="Kurs siyahısında görünəcək qısa cümlə">
+                    </div>
+
+                    <!-- ETRAFLI MELUMAT (sayt ana sehifesinde gorunur) -->
+                    <div class="col-md-12 mb-4">
+                        <label class="form-label fw-bold">Ətraflı Təsvir (Sayt Ana Səhifəsində görünür)</label>
+                        <textarea class="form-control border-secondary text-dark"
+                                  name="information"
+                                  rows="4"
+                                  th:text="${course.information}"
+                                  placeholder="Kurs haqqında ətraflı məlumat..."></textarea>
+                    </div>
+
+                    <!-- IMAGE -->
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold">Kurs Şəkli</label>
+                        <input type="file"
+                               class="form-control border-secondary text-dark"
+                               name="image">
+                    </div>
+
+                    <!-- PRICE -->
+                    <div class="col-md-3 mb-4">
+                        <label class="form-label fw-bold">Qiymət</label>
+                        <input type="number"
+                               step="0.01"
+                               min="0"
+                               class="form-control border-secondary text-dark"
+                               name="price"
+                               th:value="${course.price}">
+                    </div>
+
+                    <!-- DISCOUNT PRICE -->
+                    <div class="col-md-3 mb-4">
+                        <label class="form-label fw-bold">Endirimli Qiymət</label>
+                        <input type="number"
+                               step="0.01"
+                               min="0"
+                               class="form-control border-secondary text-dark"
+                               name="discountPrice"
+                               th:value="${course.discountPrice}">
+                    </div>
+
+                    <!-- VIDEO -->
+                    <div class="col-md-12 mb-4">
+                        <label class="form-label fw-bold">Intro Video Link</label>
+                        <input type="url"
+                               class="form-control border-secondary text-dark"
+                               name="introVideoUrl"
+                               th:value="${course.introVideoUrl}"
+                               placeholder="https://youtube.com/...">
+                    </div>
+
+                    <!-- STATUS -->
+                    <!--
+                        th:selected => mövcud kursun active dəyəri ilə müqayisə et
+                    -->
+                    <div class="col-md-6 mb-4">
+                        <label class="form-label fw-bold">Status</label>
+                        <select class="form-select border-secondary text-dark" name="active">
+                            <option value="true"
+                                    th:selected="${course.active == true}">ACTIVE</option>
+                            <option value="false"
+                                    th:selected="${course.active == false}">INACTIVE</option>
+                        </select>
+                    </div>
+
+                    <!-- BUTTONS -->
+                    <div class="col-12 mt-3">
+                        <button type="submit" class="btn btn-primary px-5 py-2">
+                            <i class="fas fa-save me-2"></i> Yadda Saxla
+                        </button>
+                        <a href="/dashboard/courses" class="btn btn-outline-secondary px-4 py-2 ms-2">
+                            Ləğv Et
+                        </a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

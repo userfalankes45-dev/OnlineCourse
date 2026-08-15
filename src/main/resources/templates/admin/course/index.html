@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Courses</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Kurslar</h1>
+        <a th:href="@{/dashboard/courses/create}"
+           class="btn btn-primary btn-sm shadow-sm">
+            <i class="fas fa-plus fa-sm text-white-50"></i>
+            Yeni Kurs
+        </a>
+    </div>
+
+    <div class="alert alert-success" th:if="${successMessage}" th:text="${successMessage}"></div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">
+                Bütün Kurslar
+            </h6>
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered" width="100%" cellspacing="0">
+
+                    <thead>
+                    <tr>
+                        <th>Ad</th>
+                        <th>Müəllim</th>
+                        <th>Kateqoriya</th>
+                        <th>Status</th>
+                        <th>Əməliyyat</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="course : ${courses}">
+
+                        <td th:text="${course.name}"></td>
+
+                        <td th:text="${course.teacherName}"></td>
+
+                        <td th:text="${course.categoryName != null ? course.categoryName : 'Təyin edilməyib'}"></td>
+
+                        <td>
+                            <span th:if="${course.active == true}" class="badge badge-success">Active</span>
+                            <span th:if="${course.active == false or course.active == null}" class="badge badge-danger">Inactive</span>
+                        </td>
+
+                        <td>
+                            <th:block th:if="${course.id != null}">
+                                <a th:href="@{|/dashboard/courses/${course.id}|}"
+                                   class="btn btn-info btn-sm">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+
+                                <a th:href="@{|/dashboard/courses/update/${course.id}|}"
+                                   class="btn btn-warning btn-sm">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+
+                                <a th:href="@{|/dashboard/courses/delete/${course.id}|}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Bu kursu silmək istədiyinizdən əminsiniz?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </th:block>
+                            <span th:unless="${course.id != null}" class="text-danger-small">ID tapılmadı</span>
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

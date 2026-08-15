@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:sec="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+<head>
+
+</head>
+<body>
+
+<main layout:fragment="content">
+
+
+
+    <!-- START LOGIN AND REGISTER -->
+    <section class="login_register section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3 col-xs-12">
+                    <div class="register">
+                        <h4 class="login_register_title">Create a new account:</h4>
+                        <form th:object="${registerDto}" th:action="@{/register}" method="post">
+                            <div class="form-group">
+                                <label for="">First Name</label>
+                                <input th:field="*{firstname}" type="text" id="contact-name" class=" form-control requiredField input-label" name="name">
+                                <div style="color: red" th:if="${#fields.hasErrors('firstname')}" th:errors="*{firstname}"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="">Last Name</label>
+                                <input th:field="*{lastname}" type="text" id="contact-name" class=" form-control requiredField input-label" name="name">
+                                <div style="color: red" th:if="${#fields.hasErrors('lastname')}" th:errors="*{lastname}"></div>
+                            </div>
+                            <div class="form-group">
+                                <label for="">Email Address</label>
+                                <input th:field="*{email}" type="email" id="contact-email" class="form-control requiredField input-label" name="email" >
+                                <div style="color: red" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+                            </div>
+                            <div class="form-group">
+                                <label for="">Password</label>
+                                <input th:field="*{password}"  type="password" id="contact-email" class="form-control requiredField input-label" name="password" >
+                                <div style="color: red" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+
+                            </div>
+                            <!--                        <div class="form-group">-->
+                            <!--                            <label for="">Confirm Password</label>-->
+                            <!--                            <input th:field="*{password}"  type="password" id="contact-email" class="form-control requiredField input-label" name="password" >-->
+                            <!--                            <div style="color: red" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>-->
+
+                            <!--                        </div>-->
+                            <div class="form-group col-lg-12">
+                                <button class="btn_one" type="submit" name="submit">Signup Now</button>
+                            </div>
+                            <p>Already have an account? <a href="/login">Login</a></p>
+                    </div>
+                </div><!--- END COL -->
+            </div><!--- END ROW -->
+        </div><!--- END CONTAINER -->
+    </section>
+    <!-- END LOGIN AND REGISTER -->
+
+
+
+</main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Tələbə Məlumatlarını Yenilə</title>
+</head>
+<body>
+<main layout:fragment="content" class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-0 text-dark">Tələbə Redaktə Et</h4>
+            <p class="text-muted small mb-0">Mövcud tələbənin məlumatlarını yeniləyin və statusunu dəyişdirin</p>
+        </div>
+        <a href="/dashboard/students" class="btn btn-outline-secondary d-flex align-items-center gap-2 shadow-sm">
+            <i class="bi bi-arrow-left"></i> Siyahıya Geri Dön
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom py-3">
+                    <h6 class="m-0 fw-bold text-primary">Tələbə Profil Məlumatları</h6>
+                </div>
+                <div class="card-body p-4">
+
+                    <form method="post" th:action="@{/dashboard/students/update/{id}(id=${student.id})}">
+
+
+
+                        <div class="row g-3">
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label fw-semibold text-muted small">Adı</label>
+                                <input type="text" name="name" th:value="${student.name}" class="form-control" placeholder="Məs: Asif" value="Asif">
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label fw-semibold text-muted small">Soyadı</label>
+                                <input type="text" name="surname" th:value="${student.surname}" class="form-control" placeholder="Məs: Əliyev" value="Əliyev">
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-muted small">E-poçt Ünvanı</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light text-muted"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" name="email" th:value="${student.email}" class="form-control" placeholder="Məs: tələbə@code.edu.az" value="asif@code.edu.az">
+                                </div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label fw-semibold text-muted small">Aid Olduğu Kurs</label>
+                                <select name="courseName" class="form-select">
+                                    <option value="">Kurs seçin</option>
+                                    <option th:each="course : ${courses}"
+                                            th:value="${course.id}"
+                                            th:text="${course.name}"
+                                            th:selected="${course.name == student.courseName}">
+                                        Programming
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label class="form-label fw-semibold text-muted small">Sistem Statusu</label>
+                                <select name="active" class="form-select">
+                                    <option value="true" th:selected="${student.active == true}">Aktiv (Sistemə daxil ola bilər)</option>
+                                    <option value="false" th:selected="${student.active == false}">Deaktiv (Giriş bloklanıb)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+                            <a href="/dashboard/students" class="btn btn-light px-4">Ləğv Et</a>
+                            <button type="submit" class="btn btn-primary px-4">Dəyişiklikləri Yadda Saxla</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

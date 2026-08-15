@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+<head>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <title>Kurs Detalı</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-soft: #eef2ff;
+            --secondary: #0f172a;
+            --accent: #f59e0b;
+            --text-main: #334155;
+            --text-muted: #64748b;
+            --bg-light: #f8fafc;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.02);
+            --radius: 16px;
+        }
+
+        .cd_wrap {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+        }
+
+        /* HERO */
+        .cd_hero {
+            padding: 70px 0 50px 0;
+            background: radial-gradient(circle at top right, #eef2ff 0%, #ffffff 55%, #f8fafc 100%);
+        }
+        .cd_hero .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 50px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 18px;
+        }
+        .cd_hero h1 {
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 14px;
+        }
+        .cd_hero p.lead {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 640px;
+        }
+        .cd_meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px;
+            margin-top: 22px;
+        }
+        .cd_meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 0.95rem;
+        }
+        .cd_meta i { color: var(--primary); }
+
+        /* SECTION CARD */
+        .cd_card {
+            background: #ffffff;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            padding: 32px;
+            margin-bottom: 28px;
+        }
+        .cd_card h3 {
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 18px;
+        }
+        .cd_card p.text-muted { color: var(--text-muted) !important; line-height: 1.8; }
+
+        /* CURRICULUM */
+        .cd_lesson_row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+        .cd_lesson_row .cd_lesson_left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .cd_lesson_num {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .cd_lesson_row .cd_lesson_title { font-weight: 600; color: var(--secondary); }
+        .cd_lesson_price {
+            font-weight: 700;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+        .cd_curriculum_note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        /* COURSE STRUCTURE (yeni — Dərs N siyahısını əvəz edir) */
+        .cd_structure_top {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+        .cd_structure_chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            border-radius: 12px;
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+        }
+        .cd_structure_chip i { color: var(--primary); font-size: 1.1rem; }
+        .cd_structure_chip strong { color: var(--secondary); display: block; font-size: 0.95rem; }
+        .cd_structure_chip span { color: var(--text-muted); font-size: 0.78rem; }
+
+        .cd_dots_wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .cd_dot {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 1px solid transparent;
+            cursor: default;
+            transition: 0.15s;
+        }
+        .cd_dot:hover { background: var(--primary); color: #fff; }
+        .cd_dots_note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        /* STATS / NAILIYYETLER */
+        .cd_stat_box {
+            text-align: center;
+            padding: 26px 16px;
+            border-radius: var(--radius);
+            background: var(--bg-light);
+            border: 1px solid var(--border-color);
+        }
+        .cd_stat_box i { font-size: 1.7rem; color: var(--primary); margin-bottom: 10px; display: block; }
+        .cd_stat_box h4 { font-weight: 800; color: var(--secondary); margin-bottom: 2px; }
+        .cd_stat_box span { color: var(--text-muted); font-size: 0.85rem; }
+
+        /* CERTIFICATE */
+        .cd_cert_box {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+        .cd_cert_preview {
+            width: 100%;
+            max-width: 260px;
+            border-radius: 12px;
+            border: 2px dashed var(--border-color);
+            padding: 22px;
+            text-align: center;
+            background: var(--bg-light);
+        }
+        .cd_cert_preview i { font-size: 2.4rem; color: var(--accent); margin-bottom: 10px; display: block; }
+        .cd_cert_preview strong { display: block; color: var(--secondary); }
+        .cd_cert_text { flex: 1; min-width: 240px; }
+
+        /* SIDEBAR PURCHASE CARD */
+        .cd_purchase {
+            position: sticky;
+            top: 100px;
+            background: #ffffff;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            overflow: hidden;
+        }
+        .cd_purchase_body { padding: 26px; }
+        .cd_hero_row {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            flex-wrap: wrap;
+        }
+        .cd_hero_text { flex: 1 1 460px; min-width: 300px; }
+        .cd_hero_img_wrap {
+            flex: 1 1 420px;
+            min-width: 300px;
+        }
+        .cd_hero_img_wrap img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+        }
+        @media (max-width: 991px) {
+            .cd_hero_img_wrap img { height: 260px; }
+        }
+        .cd_price_row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 18px; }
+        .cd_price_now { font-size: 2rem; font-weight: 800; color: var(--secondary); }
+        .cd_price_old { font-size: 1.1rem; color: var(--text-muted); text-decoration: line-through; }
+        .cd_include_list { list-style: none; padding: 0; margin: 20px 0; }
+        .cd_include_list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            color: var(--text-main);
+            font-size: 0.92rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .cd_include_list li:last-child { border-bottom: none; }
+        .cd_include_list i { color: var(--primary); }
+        .cd_enroll_btn {
+            display: block;
+            text-align: center;
+            width: 100%;
+            padding: 14px;
+            border-radius: 50px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .cd_enroll_btn:hover { background: var(--primary-hover); color: #fff; }
+        .cd_teacher_mini {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 22px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border-color);
+        }
+        .cd_teacher_mini i {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cd_teacher_mini span { color: var(--text-muted); font-size: 0.8rem; display: block; }
+        .cd_teacher_mini strong { color: var(--secondary); }
+    </style>
+</head>
+
+<body>
+
+<main layout:fragment="content" class="cd_wrap">
+
+    <!-- KURS TAPILMADI -->
+    <section class="cd_hero" th:if="${course == null}">
+        <div class="container text-center py-5">
+            <h1>Hələ heç bir kurs seçilməyib</h1>
+            <p class="lead mx-auto">Ana səhifədə göstəriləcək kurs <code>/dashboard/settings/homepage</code> bölməsindən seçilməlidir.</p>
+            <a href="/" class="cd_enroll_btn" style="max-width:260px;margin:20px auto 0;">Ana Səhifəyə Qayıt</a>
+        </div>
+    </section>
+
+    <div th:if="${course != null}">
+
+        <!-- HERO -->
+        <section class="cd_hero">
+            <div class="container">
+                <div class="cd_hero_row">
+                    <div class="cd_hero_text">
+                        <span class="hero-badge" th:if="${course.category != null}" th:text="${course.category.name}">Kateqoriya</span>
+                        <h1 th:text="${course.name}">Kurs Adı</h1>
+                        <p class="lead" th:if="${course.shortDescription != null}" th:text="${course.shortDescription}">Qısa təsvir</p>
+
+                        <div class="cd_meta">
+                            <span th:if="${course.topicCount != null}"><i class="fa-solid fa-book"></i> <span th:text="${course.topicCount} + ' Dərs'"></span></span>
+                            <span><i class="fa-solid fa-users"></i> <span th:text="${course.studentCount} + '+ Tələbə'"></span></span>
+                            <span th:if="${course.rating != null}"><i class="fa-solid fa-star"></i> <span th:text="${course.rating} + ' Reytinq'"></span></span>
+                            <span th:if="${course.level != null}"><i class="fa-solid fa-signal"></i> <span th:text="${course.level}"></span></span>
+                            <span th:if="${course.teacherName != null}"><i class="fa-solid fa-chalkboard-user"></i> <span th:text="${course.teacherName}"></span></span>
+                        </div>
+                    </div>
+
+                    <div class="cd_hero_img_wrap">
+                        <img th:if="${course.image != null}" th:src="@{${course.image}}" alt="Kurs Şəkli">
+                        <img th:if="${course.image == null}" src="/front/assets/images/all-img/home-image.png" alt="Kurs Şəkli">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container py-4">
+            <div class="row g-4">
+
+                <!-- MAIN CONTENT -->
+                <div class="col-lg-8">
+
+                    <!-- HAQQINDA -->
+                    <div class="cd_card">
+                        <h3>Kurs Haqqında</h3>
+                        <p class="text-muted" th:if="${course.information != null}" th:text="${course.information}">Ətraflı məlumat</p>
+                        <p class="text-muted" th:if="${course.information == null}">Bu kurs haqqında ətraflı məlumat tezliklə əlavə olunacaq.</p>
+                    </div>
+
+                    <!-- KURS STRUKTURU -->
+                    <div class="cd_card" th:if="${course.topicCount != null and course.topicCount > 0}">
+                        <h3>Kurs Proqramı</h3>
+
+                        <div class="cd_structure_top">
+                            <div class="cd_structure_chip" th:if="${course.lessonCount != null}">
+                                <i class="fa-solid fa-video"></i>
+                                <div>
+                                    <strong th:text="${course.lessonCount} + ' Video Dərs'">0 Video Dərs</strong>
+                                    <span>Öz sürətinlə izlə</span>
+                                </div>
+                            </div>
+                            <div class="cd_structure_chip">
+                                <i class="fa-solid fa-infinity"></i>
+                                <div>
+                                    <strong>Ömürlük Giriş</strong>
+                                    <span>İstədiyin vaxt qayıt</span>
+                                </div>
+                            </div>
+                            <div class="cd_structure_chip">
+                                <i class="fa-solid fa-award"></i>
+                                <div>
+                                    <strong>Sertifikat</strong>
+                                    <span>Bitirdikdə əldə et</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cd_dots_wrap">
+                            <div class="cd_dot" th:each="i : ${#numbers.sequence(1, course.topicCount)}"
+                                 th:title="'Dərs ' + ${i}"
+                                 th:text="${i}">1</div>
+                        </div>
+
+                        <p class="cd_dots_note">
+                            Kurs <strong th:text="${course.topicCount}">0</strong> dərsdən ibarətdir və tam paket kimi satılır —
+                            <span th:if="${course.discountPrice != null}" th:text="'$' + ${course.discountPrice}">$0</span><span
+                                th:if="${course.discountPrice == null and course.price != null}" th:text="'$' + ${course.price}">$0</span>.
+                        </p>
+                    </div>
+
+                    <!-- NAILIYYETLER -->
+                    <div class="cd_card">
+                        <h3>Nailiyyətlər</h3>
+                        <div class="row g-3">
+                            <div class="col-6 col-md-3">
+                                <div class="cd_stat_box">
+                                    <i class="fa-solid fa-book-open"></i>
+                                    <h4 th:text="${course.topicCount ?: 0}">0</h4>
+                                    <span>Dərs</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="cd_stat_box">
+                                    <i class="fa-solid fa-users"></i>
+                                    <h4 th:text="${course.studentCount ?: 0} + '+'">0+</h4>
+                                    <span>Tələbə</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="cd_stat_box">
+                                    <i class="fa-solid fa-star"></i>
+                                    <h4 th:text="${course.rating != null ? course.rating : '—'}">—</h4>
+                                    <span>Reytinq</span>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="cd_stat_box">
+                                    <i class="fa-solid fa-signal"></i>
+                                    <h4 th:text="${course.level ?: '—'}">—</h4>
+                                    <span>Səviyyə</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SERTIFIKAT -->
+                    <div class="cd_card">
+                        <h3>Sertifikat</h3>
+                        <div class="cd_cert_box">
+                            <div class="cd_cert_preview">
+                                <i class="fa-solid fa-award"></i>
+                                <strong th:text="${course.name}">Kurs Adı</strong>
+                                <span class="text-muted" style="font-size:0.8rem;">Bitirmə Sertifikatı</span>
+                            </div>
+                            <div class="cd_cert_text">
+                                <p class="text-muted">
+                                    Kursu uğurla bitirən hər tələbəyə fərdi bitirmə sertifikatı təqdim olunur.
+                                </p>
+                                <p class="text-muted" th:if="${certificateCount != null and certificateCount > 0}">
+                                    Artıq <strong th:text="${certificateCount}">0</strong> tələbə bu kursu bitirib sertifikat alıb.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <!-- END MAIN -->
+
+                <!-- SIDEBAR -->
+                <div class="col-lg-4">
+                    <div class="cd_purchase">
+                        <div class="cd_purchase_body">
+                            <div class="cd_price_row">
+                                <span class="cd_price_now"
+                                      th:text="${course.discountPrice != null ? '$' + course.discountPrice : '$' + (course.price ?: 0)}">$0</span>
+                                <span class="cd_price_old"
+                                      th:if="${course.discountPrice != null and course.price != null}"
+                                      th:text="'$' + ${course.price}">$0</span>
+                            </div>
+
+                            <a href="/register" class="cd_enroll_btn" sec:authorize="isAnonymous()">Kursa Yazıl</a>
+                            <a th:href="@{/checkout/course/{id}(id=${course.id})}" class="cd_enroll_btn" sec:authorize="isAuthenticated()">Kursa Yazıl</a>
+
+                            <ul class="cd_include_list">
+                                <li th:if="${course.topicCount != null}"><i class="fa-solid fa-circle-check"></i> <span th:text="${course.topicCount} + ' dərs, tam giriş'"></span></li>
+                                <li><i class="fa-solid fa-circle-check"></i> Bitirmə Sertifikatı</li>
+                                <li th:if="${course.level != null}"><i class="fa-solid fa-circle-check"></i> <span th:text="${course.level} + ' səviyyə'"></span></li>
+                                <li><i class="fa-solid fa-circle-check"></i> Sonsuza qədər giriş</li>
+                            </ul>
+
+                            <div class="cd_teacher_mini" th:if="${course.teacherName != null}">
+                                <i class="fa-solid fa-chalkboard-user"></i>
+                                <div>
+                                    <span>Müəllim</span>
+                                    <strong th:text="${course.teacherName}">Müəllim Adı</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- END SIDEBAR -->
+
+            </div>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

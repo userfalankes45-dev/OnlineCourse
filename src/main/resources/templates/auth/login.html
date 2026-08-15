@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:sec="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{layout}">
+<head>
+
+</head>
+<body>
+<main layout:fragment="content">
+
+<!-- START LOGIN -->
+<section class="login_register section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 offset-lg-3 col-xs-12">
+                <div class="login">
+                    <h4 class="login_register_title">Already a member? Sign in:</h4>
+                    <form method="post" action="/login">
+                    <div class="form-group">
+                        <label for="">Email</label>
+                        <input type="text" id="contact-email" class=" form-control requiredField input-label" name="username">
+                    </div>
+                    <div class="form-group">
+                        <label for="">Password</label>
+                        <input type="password" id="contact-email" class="form-control requiredField input-label" name="password" >
+                    </div>
+                    <div class="form-group col-lg-12">
+                        <button class="btn_one" type="submit" name="submit">Login</button>
+                    </div>
+                    <p>Don't have an account? <a href="/register">Register Now</a></p>
+                    </form>
+                </div>
+
+            </div><!--- END COL -->
+        </div><!--- END ROW -->
+    </div><!--- END CONTAINER -->
+</section>
+<!-- END LOGIN -->
+
+
+
+</main>
+</body>
+</html>

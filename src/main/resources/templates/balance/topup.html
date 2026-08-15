@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Balansım</title>
+    <style>
+        .balance-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            padding: 50px 0;
+            color: #ffffff;
+            margin-bottom: 40px;
+        }
+        .balance-card, .topup-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            padding: 30px;
+        }
+        .balance-amount {
+            font-size: 36px;
+            font-weight: 800;
+            color: #4f46e5;
+        }
+        .form-control:focus {
+            border-color: #4f46e5;
+            box-shadow: 0 0 0 0.2rem rgba(79, 70, 229, 0.15);
+        }
+        .btn-pay {
+            background: #4f46e5;
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 14px;
+            font-weight: 700;
+            width: 100%;
+            transition: background 0.2s;
+        }
+        .btn-pay:hover {
+            background: #4338ca;
+            color: #fff;
+        }
+        .quick-amount {
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .quick-amount:hover {
+            border-color: #4f46e5;
+            color: #4f46e5;
+        }
+    </style>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <div class="balance-header">
+        <div class="container">
+            <h2 class="fw-bold mb-1">Balansım</h2>
+            <p class="mb-0 text-white-50">Balansınızı idarə edin</p>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <div class="balance-card text-center">
+                    <p class="text-muted mb-1">Cari Balans</p>
+                    <div class="balance-amount" th:text="${#numbers.formatDecimal(balance, 1, 'POINT', 2, 'COMMA')} + ' ₼'">0.00 ₼</div>
+
+                    <div th:if="${success}" class="alert alert-success mt-4 mb-0">
+                        <i class="fa-solid fa-circle-check me-1"></i>
+                        Balansınıza <span th:text="${#numbers.formatDecimal(addedAmount, 1, 'POINT', 2, 'COMMA')}">0.00</span> ₼ əlavə edildi!
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8">
+                <div class="topup-card">
+                    <h5 class="fw-bold mb-4"><i class="fa-solid fa-credit-card me-2 text-primary"></i>Balansı Artır</h5>
+
+                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                    <form th:action="@{/balance/topup}" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Məbləğ (₼)</label>
+                            <input type="number" step="0.01" min="1" name="amount" id="amountInput" class="form-control" placeholder="Məsələn: 50" required>
+                            <div class="d-flex gap-2 mt-2">
+                                <div class="quick-amount flex-fill" onclick="document.getElementById('amountInput').value=20">20 ₼</div>
+                                <div class="quick-amount flex-fill" onclick="document.getElementById('amountInput').value=50">50 ₼</div>
+                                <div class="quick-amount flex-fill" onclick="document.getElementById('amountInput').value=100">100 ₼</div>
+                                <div class="quick-amount flex-fill" onclick="document.getElementById('amountInput').value=200">200 ₼</div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Kart Nömrəsi</label>
+                            <input type="text" name="cardNumber" class="form-control" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-semibold">Son İstifadə Tarixi</label>
+                                <input type="text" name="cardExpiry" class="form-control" placeholder="AA/İİ" maxlength="5" required>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <label class="form-label fw-semibold">CVV</label>
+                                <input type="text" name="cardCvv" class="form-control" placeholder="***" maxlength="3" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-pay">
+                            <i class="fa-solid fa-lock me-2"></i>Balansı Artır
+                        </button>
+
+                        <div class="text-center mt-3">
+                            <small class="text-muted"><i class="fa-solid fa-shield-halved me-1"></i> Təhlükəsiz ödəniş</small>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

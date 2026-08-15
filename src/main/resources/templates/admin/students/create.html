@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Yeni Tələbə Əlavə Et</title>
+</head>
+<body>
+<main layout:fragment="content" class="container-fluid py-4">
+
+    <div class="mb-4">
+        <a th:href="@{/dashboard/students}" class="btn btn-link link-secondary p-0 text-decoration-none small mb-2 d-inline-flex align-items-center gap-1">
+            <i class="bi bi-arrow-left"></i> Siyahıya geri qayıt
+        </a>
+        <h4 class="fw-bold text-dark mb-0">Yeni Tələbə Profili</h4>
+        <p class="text-muted small">Sistemə yeni tələbə qeydiyyatı və kurs təyinatı</p>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-xl-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4">
+
+                    <form th:action="@{/dashboard/students/create}" th:object="${student}" method="post" class="needs-validation" novalidate>
+
+                        <h6 class="text-primary text-uppercase fw-bold small mb-3 border-bottom pb-2">Şəxsi Məlumatlar</h6>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-sm-6">
+                                <label for="name" class="form-label fw-medium text-secondary small">Ad <span class="text-danger">*</span></label>
+                                <input type="text" id="name" name="name" th:value="${student.name}" class="form-control" placeholder="Məs: Elcan" required>
+                                <div class="invalid-feedback">Ad sahəsi boş qala bilməz.</div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label for="surname" class="form-label fw-medium text-secondary small">Soyad <span class="text-danger">*</span></label>
+                                <input type="text" id="surname" name="surname" th:value="${student.surname}" class="form-control" placeholder="Məs: Məmmədov" required>
+                                <div class="invalid-feedback">Soyad sahəsi boş qala bilməz.</div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label for="email" class="form-label fw-medium text-secondary small">E-poçt Ünvanı <span class="text-danger">*</span></label>
+                                <input type="email" id="email" name="email" th:value="${student.email}" class="form-control" placeholder="elcan@example.com" required>
+                                <div class="invalid-feedback">Düzgün e-poçt daxil edin.</div>
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label for="phone" class="form-label fw-medium text-secondary small">Telefon Nömrəsi</label>
+                                <input type="tel" id="phone" name="phone" th:value="${student.phone}" class="form-control" placeholder="+994 (50) 000-00-00">
+                            </div>
+
+                            <div class="col-12 col-sm-6">
+                                <label for="password" class="form-label fw-medium text-secondary small">Şifrə <span class="text-danger">*</span></label>
+                                <input type="password" id="password" name="password" th:value="${student.password}" class="form-control" placeholder="••••••••" required>
+                                <div class="invalid-feedback">Şifrə sahəsi boş qala bilməz.</div>
+                            </div>
+                        </div>
+
+                        <h6 class="text-primary text-uppercase fw-bold small mb-3 border-bottom pb-2">Kurs və Sistem Təyinatı</h6>
+
+                        <div class="row g-3 mb-4">
+                            <div class="col-12 col-sm-6">
+                                <label for="courseSelect" class="form-label fw-medium text-secondary small">Qeydiyyat Olunacağı Kurs <span class="text-danger">*</span></label>
+
+                                <select id="courseSelect" name="courseName" class="form-select" required>
+                                    <option value="">Kurs seçin...</option>
+                                    <option th:each="course : ${courses}"
+                                            th:value="${course.name}"
+                                            th:text="${course.name}">
+                                    </option>
+                                </select>
+
+                                <div class="invalid-feedback">Zəhmət olmasa kurs təyin edin.</div>
+                            </div>
+
+                            <div class="col-12 col-sm-6 d-flex align-items-center mt-sm-4 pt-sm-2">
+                                <div class="form-check form-switch card p-2 d-flex flex-row align-items-center justify-content-between w-100 border-dashed">
+                                    <div class="ms-2">
+                                        <label class="form-check-label fw-semibold text-dark small d-block" for="statusSwitch">Hesab Statusu</label>
+                                        <span class="text-muted fs-7">Tələbə sistemə daxil ola bilsin</span>
+                                    </div>
+                                    <input class="form-check-input me-2 fs-5" type="checkbox" id="statusSwitch" name="active" value="true" th:checked="${student?.active != false}">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                            <a th:href="@{/dashboard/students}" class="btn btn-light px-4">Ləğv et</a>
+                            <button type="submit" class="btn btn-primary px-4">Tələbəni Yarat</button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-4 d-none d-xl-block">
+            <div class="card border-0 bg-light p-3">
+                <div class="card-body">
+                    <h6 class="fw-bold text-dark mb-2"><i class="bi bi-info-circle text-primary me-2"></i> Diqqət yetirin!</h6>
+                    <ul class="text-muted small ps-3 mb-0">
+                        <li class="mb-2">Tələbə yaradıldıqdan dərhal sonra təyin edilən e-poçt ünvanına avtomatik giriş şifrəsi göndəriləcək.</li>
+                        <li class="mb-2">E-poçt ünvanları hər tələbə üçün unikal (unique) olmalıdır.</li>
+                        <li>Statusu "Deaktiv" edilən tələbələrin kurs materiallarına giriş icazəsi müvəqqəti dondurulur.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

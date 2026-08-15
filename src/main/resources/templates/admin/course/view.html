@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Kurs Haqqında</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <!-- PAGE TITLE -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 text-light mb-1">Kurs Haqqında</h1>
+            <p class="text-secondary mb-0">Kursun ətraflı məlumatları</p>
+        </div>
+        <a href="/dashboard/courses" class="btn btn-outline-light">
+            <i class="fas fa-arrow-left me-2"></i> Geri Qayıt
+        </a>
+    </div>
+
+    <div class="card border-0 shadow-lg bg-white">
+        <div class="card-body p-5 text-dark">
+
+            <div class="row">
+
+                <!-- IMAGE -->
+                <div class="col-md-4 mb-4">
+                    <img th:src="${course.image != null ? course.image : '/img/no-image.png'}"
+                         style="width:100%;border-radius:10px;object-fit:cover;">
+                </div>
+
+                <div class="col-md-8">
+
+                    <h2 th:text="${course.name}"></h2>
+
+                    <p>
+                        <span class="badge"
+                              th:classappend="${course.active == true} ? 'badge-success' : 'badge-danger'"
+                              th:text="${course.active == true} ? 'Active' : 'Inactive'">
+                        </span>
+                    </p>
+
+                    <table class="table">
+                        <tr>
+                            <th>Müəllim</th>
+                            <td th:text="${course.teacherName}"></td>
+                        </tr>
+                        <tr>
+                            <th>Kateqoriya</th>
+                            <td th:text="${course.category != null ? course.category.name : 'Təyin edilməyib'}"></td>
+                        </tr>
+                        <tr>
+                            <th>Qiymət</th>
+                            <td th:text="|${course.price} AZN|"></td>
+                        </tr>
+                        <tr th:if="${course.discountPrice != null}">
+                            <th>Endirimli Qiymət</th>
+                            <td th:text="|${course.discountPrice} AZN|"></td>
+                        </tr>
+                        <tr>
+                            <th>Səviyyə</th>
+                            <td th:text="${course.level}"></td>
+                        </tr>
+                        <tr>
+                            <th>Rating</th>
+                            <td>
+                                <i class="fas fa-star text-warning"></i>
+                                <span th:text="${course.rating != null ? course.rating : '0.0'}"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Tələbə sayı</th>
+                            <td th:text="${course.studentCount}"></td>
+                        </tr>
+                        <tr>
+                            <th>Dərs sayı</th>
+                            <td th:text="${course.lessonCount}"></td>
+                        </tr>
+                        <tr>
+                            <th>Tarix</th>
+                            <td th:text="${course.date}"></td>
+                        </tr>
+                    </table>
+
+                    <div class="mb-3" th:if="${course.shortDescription != null}">
+                        <h5>Qısa Təsvir</h5>
+                        <p th:text="${course.shortDescription}"></p>
+                    </div>
+
+                    <div class="mb-3" th:if="${course.information != null}">
+                        <h5>Ətraflı Məlumat</h5>
+                        <p th:text="${course.information}"></p>
+                    </div>
+
+                    <a th:if="${course.introVideoUrl != null}"
+                       th:href="${course.introVideoUrl}"
+                       target="_blank"
+                       class="btn btn-outline-primary">
+                        <i class="fas fa-video me-2"></i> Intro Videoya Bax
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+</body>
+</html>

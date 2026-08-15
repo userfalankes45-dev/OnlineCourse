@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Sifariş Təsdiqləndi</title>
+    <style>
+        .success-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            padding: 50px 30px;
+            max-width: 550px;
+            margin: 60px auto;
+            text-align: center;
+        }
+        .icon-box {
+            width: 90px;
+            height: 90px;
+            background: #e0e7ff;
+            color: #4f46e5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 42px;
+            margin: 0 auto 24px auto;
+        }
+        .btn-home {
+            background: #4f46e5;
+            color: #fff;
+            border-radius: 50px;
+            padding: 12px 32px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.2s;
+        }
+        .btn-home:hover {
+            background: #4338ca;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+<main layout:fragment="content">
+
+    <div class="container">
+        <div class="success-card">
+            <div class="icon-box">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+
+            <h3 class="fw-bold text-dark mb-2">Ödəniş Uğurla Tamamlandı!</h3>
+            <p class="text-muted mb-4" th:text="${result.message}">Sifarişiniz uğurla tamamlandı!</p>
+
+            <div class="p-3 bg-light rounded-3 mb-4 text-start">
+                <div class="d-flex justify-content-between text-muted fs-6">
+                    <span>Sifariş Nömrəsi:</span>
+                    <span class="fw-bold text-dark" th:text="'#' + ${result.orderId}">#1001</span>
+                </div>
+            </div>
+
+            <a th:href="@{/}" class="btn-home">
+                <i class="fa-solid fa-house me-2"></i>Ana Səhifəyə Qayıt
+            </a>
+        </div>
+    </div>
+
+</main>
+</body>
+</html>

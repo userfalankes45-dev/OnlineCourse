@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Bildirişlər - Admin Panel</title>
+</head>
+<body>
+<main layout:fragment="content" class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-0 text-dark">Sistem Bildirişləri</h4>
+            <p class="text-muted small mb-0">Tələbələrə kütləvi mesajların göndərilməsi və bildiriş tarixçəsinin idarə edilməsi</p>
+        </div>
+        <a href="#newNotificationForm" class="btn btn-primary d-flex align-items-center gap-2 shadow-sm">
+            <i class="bi bi-megaphone-fill"></i> Yeni Bildiriş Yarat
+        </a>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-12 col-xl-4">
+            <div class="card border-0 shadow-sm sticky-top" style="top: 24px; z-index: 10;">
+                <div class="card-body p-4" id="newNotificationForm">
+                    <h6 class="text-primary text-uppercase fw-bold small mb-3 border-bottom pb-2">
+                        <i class="bi bi-send-fill me-1"></i> Bildiriş Aləti
+                    </h6>
+
+                    <form method="post" action="#">
+                        <div class="mb-3">
+                            <label class="form-label fw-medium text-secondary small">Bildiriş Başlığı <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" placeholder="Məs: Sistem yenilənməsi baş tutacaq">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-medium text-secondary small">Kimlərə Göndərilsin? <span class="text-danger">*</span></label>
+                            <select class="form-select">
+                                <option value="all">Bütün Tələbələrə</option>
+                                <option value="active">Yalnız Aktiv Tələbələrə</option>
+                                <option value="programming">Yalnız "Programming" Kursu Tələbələrinə</option>
+                                <option value="design">Yalnız "UI/UX Design" Kursu Tələbələrinə</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-medium text-secondary small">Bildiriş Tipi (Səviyyəsi)</label>
+                            <div class="row g-2">
+                                <div class="col-6">
+                                    <input type="radio" class="btn-check" name="type" id="typeInfo" checked>
+                                    <label class="btn btn-outline-info w-100 btn-sm text-start" for="typeInfo">
+                                        <i class="bi bi-info-circle-fill me-1"></i> Məlumat
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <input type="radio" class="btn-check" name="type" id="typeWarning">
+                                    <label class="btn btn-outline-warning w-100 btn-sm text-start" for="typeWarning">
+                                        <i class="bi bi-exclamation-triangle-fill me-1"></i> Xəbərdarlıq
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <input type="radio" class="btn-check" name="type" id="typeSuccess">
+                                    <label class="btn btn-outline-success w-100 btn-sm text-start" for="typeSuccess">
+                                        <i class="bi bi-check-circle-fill me-1"></i> Uğurlu
+                                    </label>
+                                </div>
+                                <div class="col-6">
+                                    <input type="radio" class="btn-check" name="type" id="typeDanger">
+                                    <label class="btn btn-outline-danger w-100 btn-sm text-start" for="typeDanger">
+                                        <i class="bi bi-slash-circle-fill me-1"></i> Vacib/Kritik
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-medium text-secondary small">Bildiriş Mətni <span class="text-danger">*</span></label>
+                            <textarea class="form-control" rows="4" placeholder="Tələbələrin tablosunda görünəcək əsas mesajı bura yazın..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 d-flex align-items-center justify-content-center gap-2">
+                            <i class="bi bi-broadcast"></i> İndi Yayımla
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-xl-8">
+            <div class="card border-0 shadow-sm mb-4">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <h6 class="mb-0 fw-bold text-dark p-2">Göndərilənlər Tarixçəsi</h6>
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-secondary active">Hamısı</button>
+                            <button class="btn btn-outline-secondary">Aktivlər</button>
+                            <button class="btn btn-outline-secondary">Arxivlər</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column gap-3">
+
+                <div class="card border-0 shadow-sm border-start border-danger border-4">
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-danger bg-opacity-10 text-danger px-2 py-1 rounded small">Kritik</span>
+                                <h6 class="mb-0 fw-bold text-dark">Planlı Server Profilaktikası</h6>
+                            </div>
+                            <span class="text-muted small fs-7">Bugün, 09:00</span>
+                        </div>
+                        <p class="text-muted small mb-3">
+                            Hörmətli tələbələr, bu gecə saat 02:00 - 04:00 aralığında verilənlər bazasında optimallaşdırma işləri aparılacaq. Bu müddətdə dərslərə və kitab satışı sisteminə giriş müvəqqəti məhdudlaşdırıla bilər.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-2">
+                            <span class="text-secondary small fs-7"><i class="bi bi-people me-1"></i> Hədəf: <strong>Bütün Tələbələr</strong></span>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-link link-secondary text-decoration-none py-0 fs-7">Arxivlə</button>
+                                <button class="btn btn-sm btn-link link-danger text-decoration-none py-0 fs-7">Sil</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm border-start border-info border-4">
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-info bg-opacity-10 text-info px-2 py-1 rounded small">Məlumat</span>
+                                <h6 class="mb-0 fw-bold text-dark">Yeni Java Kitabı Satışda!</h6>
+                            </div>
+                            <span class="text-muted small fs-7">Yenicə</span>
+                        </div>
+                        <p class="text-muted small mb-3">
+                            "Spring Boot Pro" adlı yeni dərslik kitabımız artıq satışa buraxıldı! Kurs tələbələrinə özəl checkout hissəsində 20% endirim kuponundan istifadə edə bilərsiniz.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-2">
+                            <span class="text-secondary small fs-7"><i class="bi bi-people me-1"></i> Hədəf: <strong>Programming Kursu</strong></span>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-link link-secondary text-decoration-none py-0 fs-7">Arxivlə</button>
+                                <button class="btn btn-sm btn-link link-danger text-decoration-none py-0 fs-7">Sil</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm border-start border-success border-4">
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="badge bg-success bg-opacity-10 text-success px-2 py-1 rounded small">Uğurlu</span>
+                                <h6 class="mb-0 fw-bold text-dark">UI/UX Kursu Yeniləndi</h6>
+                            </div>
+                            <span class="text-muted small fs-7">18 May 2026</span>
+                        </div>
+                        <p class="text-muted small mb-3">
+                            Figma mövzusuna aid 5 yeni professional master-klass videosu və praktiki tapşırıqlar panelə yükləndi. Daxil olub izləyə bilərsiniz.
+                        </p>
+                        <div class="d-flex justify-content-between align-items-center border-top pt-2 mt-2">
+                            <span class="text-secondary small fs-7"><i class="bi bi-people me-1"></i> Hədəf: <strong>UI/UX Design Kursu</strong></span>
+                            <div class="btn-group">
+                                <button class="btn btn-sm btn-link link-secondary text-decoration-none py-0 fs-7">Arxivlə</button>
+                                <button class="btn btn-sm btn-link link-danger text-decoration-none py-0 fs-7">Sil</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-between align-items-center mt-4 px-2">
+                <span class="text-muted small">Cəmi 3 bildiriş göstərilir</span>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item disabled"><a class="page-link" href="#">Əvvəlki</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Növbəti</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+</body>
+</html>

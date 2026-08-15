@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.w3.org/1999/xhtml"
+      layout:decorate="~{admin/layout}">
+
+<head>
+    <meta charset="UTF-8">
+    <title layout:title-pattern="$LAYOUT_TITLE - $CONTENT_TITLE">
+        Contact Settings
+    </title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container-fluid py-4">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Contact Settings</h2>
+                <p class="text-muted mb-0">
+                    "Bizimlə Əlaqə" səhifəsində görünən ünvan, email və telefon məlumatlarını idarə edin.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Sidebar -->
+            <div class="col-lg-3">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-body p-4">
+
+                        <div class="text-center mb-4">
+                            <img src="https://ui-avatars.com/api/?name=Admin&background=0D6EFD&color=fff"
+                                 class="rounded-circle mb-3"
+                                 width="90"
+                                 height="90"
+                                 alt="Admin">
+
+                            <h5 class="fw-bold mb-1">Admin Panel</h5>
+                            <p class="text-muted small mb-0">
+                                Online Course Platform
+                            </p>
+                        </div>
+
+                        <div class="list-group list-group-flush">
+
+                            <a th:href="@{/dashboard/settings}"
+                               class="list-group-item list-group-item-action border-0 rounded-3 mb-2">
+                                <i class="fas fa-cog me-2"></i>
+                                General Settings
+                            </a>
+
+                            <a th:href="@{/dashboard/settings/profile}"
+                               class="list-group-item list-group-item-action border-0 rounded-3 mb-2">
+                                <i class="fas fa-user me-2"></i>
+                                Profile Settings
+                            </a>
+
+                            <a th:href="@{/dashboard/settings/payment}"
+                               class="list-group-item list-group-item-action border-0 rounded-3 mb-2">
+                                <i class="fas fa-credit-card me-2"></i>
+                                Payment Settings
+                            </a>
+
+                            <a th:href="@{/dashboard/settings/security}"
+                               class="list-group-item list-group-item-action border-0 rounded-3 mb-2">
+                                <i class="fas fa-shield-alt me-2"></i>
+                                Security Settings
+                            </a>
+
+                            <a th:href="@{/dashboard/settings/homepage}"
+                               class="list-group-item list-group-item-action border-0 rounded-3 mb-2">
+                                <i class="fas fa-home me-2"></i>
+                                Homepage Settings
+                            </a>
+
+                            <a th:href="@{/dashboard/settings/contact}"
+                               class="list-group-item list-group-item-action border-0 rounded-3 active">
+                                <i class="fas fa-address-book me-2"></i>
+                                Contact Settings
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Right Content -->
+            <div class="col-lg-9">
+
+                <div class="card border-0 shadow-sm rounded-4">
+
+                    <div class="card-header bg-white border-0 pt-4 px-4">
+                        <h5 class="fw-bold mb-1">Contact Info</h5>
+                        <p class="text-muted small mb-0">
+                            Bu məlumatlar saytın "Bizimlə Əlaqə" səhifəsində göstərilir.
+                        </p>
+                    </div>
+
+                    <div class="card-body p-4">
+
+                        <form method="post" th:action="@{/dashboard/settings/contact}" th:object="${contactInfo}">
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Ünvan</label>
+                                <textarea th:field="*{address}" class="form-control" rows="3"
+                                          placeholder="Bakı şəhəri, Nizami küç. 142, AZ1000, Azərbaycan"></textarea>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold">E-poçt (1)</label>
+                                    <input th:field="*{email1}" type="email" class="form-control form-control-lg"
+                                           placeholder="info@saytdomeni.com">
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold">E-poçt (2)</label>
+                                    <input th:field="*{email2}" type="email" class="form-control form-control-lg"
+                                           placeholder="support@saytdomeni.com">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold">Telefon (1)</label>
+                                    <input th:field="*{phone1}" type="text" class="form-control form-control-lg"
+                                           placeholder="+994 (12) 000-00-00">
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold">Telefon (2)</label>
+                                    <input th:field="*{phone2}" type="text" class="form-control form-control-lg"
+                                           placeholder="+994 (50) 000-00-00">
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">İş Saatları (üst panel)</label>
+                                <input th:field="*{workingHours}" type="text" class="form-control form-control-lg"
+                                       placeholder="Mon to sat Open: 9am - 6pm">
+                            </div>
+
+                            <hr class="my-4">
+                            <h6 class="fw-bold mb-1">Sosial Şəbəkələr (üst panel)</h6>
+                            <p class="text-muted small mb-3">Tam link (https://...) və ya sadəcə istifadəçi adını yaza bilərsiniz — avtomatik tam linkə çevriləcək.</p>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold"><i class="fa-brands fa-facebook me-1"></i> Facebook</label>
+                                    <input th:field="*{facebookUrl}" type="text" class="form-control form-control-lg"
+                                           placeholder="https://facebook.com/...">
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold"><i class="fa-brands fa-x-twitter me-1"></i> X (Twitter)</label>
+                                    <input th:field="*{twitterUrl}" type="text" class="form-control form-control-lg"
+                                           placeholder="https://x.com/...">
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold"><i class="fa-brands fa-instagram me-1"></i> Instagram</label>
+                                    <input th:field="*{instagramUrl}" type="text" class="form-control form-control-lg"
+                                           placeholder="https://instagram.com/...">
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label class="form-label fw-semibold"><i class="fa-brands fa-linkedin me-1"></i> LinkedIn</label>
+                                    <input th:field="*{linkedinUrl}" type="text" class="form-control form-control-lg"
+                                           placeholder="https://linkedin.com/...">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary px-5">
+                                Yadda Saxla
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

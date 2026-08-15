@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Mesajlar - Admin Panel</title>
+</head>
+<body>
+<main layout:fragment="content" class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h4 class="fw-bold mb-0 text-dark">Gələn Mesajlar</h4>
+        <p class="text-muted small mb-0">Tələbələrdən və ziyarətçilərdən gələn sorğular, rəylər və suallar</p>
+    </div>
+
+    <div class="row g-3">
+
+        <!-- Sol tərəf: Mesajlar Siyahısı -->
+        <div class="col-12 col-lg-5 col-xl-4">
+            <div class="card border-0 shadow-sm h-100">
+
+                <div class="card-header bg-white border-bottom p-3">
+                    <div class="input-group mb-2">
+                        <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                        <input type="text" class="form-control bg-light border-start-0 ps-0" placeholder="Mesajlarda axtar...">
+                    </div>
+                    <div class="d-flex gap-2 mt-2">
+                        <a th:href="@{/dashboard/messages(tab='all')}"
+                           class="btn btn-sm rounded-pill px-3"
+                           th:classappend="${activeTab == 'all'} ? 'btn-primary' : 'btn-light text-secondary'">Hamısı</a>
+                        <a th:href="@{/dashboard/messages(tab='unread')}"
+                           class="btn btn-sm rounded-pill px-3"
+                           th:classappend="${activeTab == 'unread'} ? 'btn-primary' : 'btn-light text-secondary'">Oxunmamışlar</a>
+                        <a th:href="@{/dashboard/messages(tab='archived')}"
+                           class="btn btn-sm rounded-pill px-3"
+                           th:classappend="${activeTab == 'archived'} ? 'btn-primary' : 'btn-light text-secondary'">Arxiv</a>
+                    </div>
+                </div>
+
+                <div class="card-body p-0 option-list" style="max-height: 550px; overflow-y: auto;">
+                    <div class="list-group list-group-flush">
+
+                        <a th:each="message : ${messages}"
+                           th:href="@{/dashboard/messages(tab=${activeTab}, id=${message.id})}"
+                           class="list-group-item list-group-item-action p-3"
+                           th:classappend="${selectedMessage != null and selectedMessage.id == message.id} ? 'bg-light border-start border-primary border-4' : ''">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <h6 class="mb-0 fw-bold text-dark" th:text="${message.senderName}"></h6>
+                                <span class="small text-muted opacity-75" th:if="${message.date != null}" th:text="${#dates.format(message.date, 'HH:mm')}"></span>
+                            </div>
+                            <div class="text-truncate fw-semibold text-primary small mb-1" th:text="${message.subject}"></div>
+                            <p class="text-muted small mb-0 text-truncate" th:text="${message.content}"></p>
+                            <span class="badge bg-primary rounded-pill mt-2" th:if="${!message.read}">Yeni</span>
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sağ tərəf: Seçilmiş Mesaj və Cavab Formu -->
+        <div class="col-12 col-lg-7 col-xl-8">
+            <div class="card border-0 shadow-sm h-100 d-flex flex-column">
+
+                <!-- Mesaj Seçilibsə Göstərilir -->
+                <div th:if="${selectedMessage != null}" class="d-flex flex-column h-100">
+
+                    <!-- Mesaj Başlığı və Əməliyyat Düymələri -->
+                    <div class="card-header bg-white border-bottom p-3 d-flex justify-content-between align-items-center">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="avatar bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 45px; height: 45px;">
+                                <span th:text="${selectedMessage.senderName != null and !selectedMessage.senderName.isEmpty()} ? ${#strings.substring(selectedMessage.senderName, 0, 1)} : 'U'"></span>
+                            </div>
+                            <div>
+                                <h6 class="mb-0 fw-bold text-dark" th:text="${selectedMessage.senderName}"></h6>
+                                <span class="text-muted small" th:text="${selectedMessage.senderEmail + (selectedMessage.senderPhone != null ? ' | ' + selectedMessage.senderPhone : '')}"></span>
+                            </div>
+                        </div>
+
+                        <div class="btn-group">
+                            <a th:href="@{/dashboard/messages/archive/{id}(id=${selectedMessage.id})}"
+                               class="btn btn-sm btn-outline-secondary border-0" title="Arxivlə"><i class="bi bi-archive-fill"></i></a>
+                            <a th:href="@{/dashboard/messages/delete/{id}(id=${selectedMessage.id})}"
+                               onclick="return confirm('Bu mesajı silmək istədiyinizdən əminsiniz?')"
+                               class="btn btn-sm btn-outline-danger border-0" title="Sil"><i class="bi bi-trash3-fill"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Mesajın Məzmunu və Admin Cavabı -->
+                    <div class="card-body bg-light bg-opacity-50 p-4 flex-grow-1" style="min-height: 250px;">
+
+                        <!-- İstifadəçinin Göndərdiyi Mesaj -->
+                        <div class="bg-white p-3 rounded shadow-sm border mb-3" style="max-width: 85%;">
+                            <div class="d-flex justify-content-between align-items-center mb-2 border-bottom pb-1">
+                                <span class="fw-bold text-dark small" th:text="${'Mövzu: ' + selectedMessage.subject}"></span>
+                                <span class="text-muted fs-7" th:if="${selectedMessage.date != null}" th:text="${#dates.format(selectedMessage.date, 'dd MMM, HH:mm')}"></span>
+                            </div>
+                            <p class="text-dark mb-0 small" style="line-height: 1.6; white-space: pre-line;" th:text="${selectedMessage.content}"></p>
+                        </div>
+
+                        <!-- Adminin Verdiyi Cavab (Əgər cavab verilibsə göstərilir) -->
+                        <div class="bg-primary bg-opacity-10 p-3 rounded border border-primary border-opacity-25 ms-auto mb-3"
+                             style="max-width: 85%;" th:if="${selectedMessage.adminReply != null and !selectedMessage.adminReply.isBlank()}">
+                            <div class="d-flex justify-content-between align-items-center mb-2 border-bottom border-primary border-opacity-25 pb-1">
+                                <span class="fw-bold text-primary small">Sizin Cavabınız (Admin)</span>
+                                <span class="text-muted fs-7" th:if="${selectedMessage.replyDate != null}" th:text="${#dates.format(selectedMessage.replyDate, 'dd MMM, HH:mm')}"></span>
+                            </div>
+                            <p class="text-dark mb-0 small" style="line-height: 1.6; white-space: pre-line;" th:text="${selectedMessage.adminReply}"></p>
+                        </div>
+
+                    </div>
+
+                    <!-- Cavab Göndərmə Formu -->
+                    <div class="card-footer bg-white border-top p-3">
+                        <form method="post" th:action="@{/dashboard/messages/reply}">
+                            <input type="hidden" name="id" th:value="${selectedMessage.id}">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-secondary small">Sürətli Cavab Yaz</label>
+                                <textarea name="reply" class="form-control" rows="4" placeholder="Cavabınızı bura daxil edin..." required></textarea>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-muted fs-7"><i class="bi bi-info-circle me-1"></i> Göndərilən cavab birbaşa istifadəçinin e-poçt ünvanına yönləndiriləcək.</span>
+                                <button type="submit" class="btn btn-primary px-4 d-flex align-items-center gap-2">
+                                    <i class="bi bi-send-fill"></i> Cavabı Göndər
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+
+                <!-- Heç bir mesaj seçilməyibsə Göstərilir -->
+                <div th:unless="${selectedMessage != null}" class="d-flex align-items-center justify-content-center h-100 text-muted py-5">
+                    <div class="text-center">
+                        <i class="bi bi-envelope-open fs-1 opacity-50"></i>
+                        <p class="mt-2 mb-0">Göstəriləcək mesaj yoxdur</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</main>
+</body>
+</html>

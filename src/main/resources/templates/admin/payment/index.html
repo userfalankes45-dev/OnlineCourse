@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{admin/layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Ödənişlər Paneli - Admin</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<main layout:fragment="content" class="container-fluid py-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h4 class="fw-bold mb-0 text-dark">Maliyyə və Ödənişlər</h4>
+            <p class="text-muted small mb-0">Platforma üzərindən gələn bütün uğurlu, gözləmədə olan və uğursuz tranzaksiyaların izlənilməsi</p>
+        </div>
+        <button class="btn btn-outline-secondary d-flex align-items-center gap-2 shadow-sm fs-7">
+            <i class="bi bi-file-earmark-excel-fill text-success"></i> Excel-ə Çıxart (Export)
+        </button>
+    </div>
+
+    <!-- KARTLAR -->
+    <div class="row g-3 mb-4">
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-1 fw-bold fs-7">Ümumi Gəlir</h6>
+                        <h3 class="mb-0 fw-bold text-dark" th:text="${stats.totalIncome + ' ₼'}">14,250.00 ₼</h3>
+                    </div>
+                    <div class="bg-success bg-opacity-10 p-3 rounded-3 text-success">
+                        <i class="bi bi-wallet2 fs-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted small fs-7">
+                    <span class="text-success fw-bold"><i class="bi bi-arrow-up-right"></i> +12%</span> keçən aya nisbətən
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-1 fw-bold fs-7">VIP Səbət Satışları</h6>
+                        <h3 class="mb-0 fw-bold text-primary" th:text="${stats.vipSales + ' ₼'}">11,800.00 ₼</h3>
+                    </div>
+                    <div class="bg-primary bg-opacity-10 p-3 rounded-3 text-primary">
+                        <i class="bi bi-gem fs-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted small fs-7">
+                    <strong th:text="${stats.vipSaleCount}">96</strong> ədəd VIP plan satışı
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-1 fw-bold fs-7">Mağaza Satışları</h6>
+                        <h3 class="mb-0 fw-bold text-info" th:text="${stats.productSales + ' ₼'}">2,450.00 ₼</h3>
+                    </div>
+                    <div class="bg-info bg-opacity-10 p-3 rounded-3 text-info">
+                        <i class="bi bi-bag-check-fill fs-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted small fs-7">
+                    <strong th:text="${stats.productSaleCount}">49</strong> ədəd mağaza məhsulu satışı
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="card border-0 shadow-sm p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h6 class="text-muted text-uppercase small mb-1 fw-bold fs-7">Uğursuz Ödəniş</h6>
+                        <h3 class="mb-0 fw-bold text-danger" th:text="${stats.failedPayments + ' ₼'}">320.00 ₼</h3>
+                    </div>
+                    <div class="bg-danger bg-opacity-10 p-3 rounded-3 text-danger">
+                        <i class="bi bi-credit-card-2-front-fill fs-4"></i>
+                    </div>
+                </div>
+                <div class="mt-2 text-muted small fs-7">
+                    Bank tərəfindən rədd edilən cəhdlər
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AYLIQ / İLLİK GƏLİR QRAFİKİ -->
+    <div class="row g-4 mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 pt-3 px-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="fw-bold text-dark mb-0">VIP Səbət və Mağaza Gəlirləri</h6>
+                        <p class="text-muted small mb-0">Bütün uğurlu ödənişlərin dövr üzrə xülasəsi</p>
+                    </div>
+                    <div class="btn-group btn-group-sm" role="group">
+                        <button type="button" class="btn btn-outline-secondary active" id="btnMonthly" onclick="showPaymentChart('monthly')">Aylıq</button>
+                        <button type="button" class="btn btn-outline-secondary" id="btnYearly" onclick="showPaymentChart('yearly')">İllik</button>
+                    </div>
+                </div>
+                <div class="card-body p-3">
+                    <div style="position: relative; height: 320px; width: 100%;">
+                        <canvas id="paymentPeriodChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FİLTER -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body p-3">
+            <form method="get" th:action="@{/dashboard/payments/filter}" class="row g-2 align-items-center">
+                <div class="col-12 col-md-4">
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                        <input type="text" name="search" class="form-control border-start-0 ps-0 fs-7" placeholder="Tranzaksiya ID və ya Tələbə adı...">
+                    </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-2">
+                    <select name="type" class="form-select fs-7">
+                        <option value="">Satış Tipi (Hamısı)</option>
+                        <option value="VIP">VIP Səbət</option>
+                        <option value="Məhsul">Mağaza Məhsulu</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-md-2">
+                    <select name="status" class="form-select fs-7">
+                        <option value="">Status (Hamısı)</option>
+                        <option value="Uğurlu">Uğurlu</option>
+                        <option value="Gözləyir">Gözləmədə</option>
+                        <option value="Uğursuz">Uğursuz</option>
+                    </select>
+                </div>
+                <div class="col-12 col-sm-6 col-md-2">
+                    <input type="date" name="date" class="form-control fs-7">
+                </div>
+                <div class="col-12 col-sm-6 col-md-2">
+                    <button type="submit" class="btn btn-secondary w-100 fs-7">Filtrlə</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CƏDVƏL -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0 text-nowrap">
+                    <thead class="table-light text-uppercase fs-7 opacity-75">
+                    <tr>
+                        <th class="ps-4" style="width: 140px;">Tranzaksiya ID</th>
+                        <th>Tələbə</th>
+                        <th>Məhsul / Təyinat</th>
+                        <th>Tip</th>
+                        <th>Məbləğ</th>
+                        <th>Tarix</th>
+                        <th>Status</th>
+                        <th class="pe-4 text-end" style="width: 80px;">Ətraflı</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="payment : ${payments}">
+                        <td class="ps-4 fw-mono small text-muted" th:text="${payment.transactionId}">TXN-982415-AZ</td>
+                        <td>
+                            <div class="fw-semibold text-dark small" th:text="${payment.studentName}">Kamran Həsənov</div>
+                            <span class="text-muted fs-7 d-block" th:text="${payment.studentEmail}">kamran@example.com</span>
+                        </td>
+                        <td>
+                            <div class="fw-medium text-dark small" th:text="${payment.courseName}">Java Spring Boot Professional</div>
+                        </td>
+                        <td>
+                            <span th:if="${payment.type == 'VIP'}" class="badge bg-primary bg-opacity-10 text-primary px-2 py-1 rounded fs-7">VIP Səbət</span>
+                            <span th:if="${payment.type == 'Məhsul'}" class="badge bg-info bg-opacity-10 text-info px-2 py-1 rounded fs-7">Mağaza</span>
+                        </td>
+                        <td>
+                            <span class="fw-bold text-dark" th:text="${payment.amount + ' ₼'}">199.00 ₼</span>
+                        </td>
+                        <td class="text-muted small" th:text="${payment.date}">20.05.2026 12:15</td>
+                        <td>
+                            <span th:if="${payment.status == 'Uğurlu'}" class="badge bg-success-subtle text-success px-2 py-1 rounded-pill">
+                                <i class="bi bi-check-circle-fill me-1"></i> Uğurlu
+                            </span>
+                            <span th:if="${payment.status == 'Gözləyir'}" class="badge bg-warning-subtle text-warning px-2 py-1 rounded-pill">
+                                <i class="bi bi-clock-history me-1"></i> Gözləyir
+                            </span>
+                            <span th:if="${payment.status == 'Uğursuz'}" class="badge bg-danger-subtle text-danger px-2 py-1 rounded-pill">
+                                <i class="bi bi-x-circle-fill me-1"></i> Uğursuz
+                            </span>
+                        </td>
+                        <td class="pe-4 text-end">
+                            <a th:href="@{/dashboard/payments/delete/{id}(id=${payment.id})}"
+                               onclick="return confirm('Bu ödənişi silmək istədiyinizdən əminsiniz?')"
+                               class="btn btn-sm btn-light border py-1 px-2 text-danger" title="Sil">
+                                <i class="bi bi-trash3-fill"></i>
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer bg-white border-0 d-flex justify-content-between align-items-center p-3">
+                <span class="text-muted small" th:text="'Cəmi ' + ${#lists.size(payments)} + ' tranzaksiya göstərilir'">Cəmi 3 tranzaksiya</span>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item disabled"><a class="page-link" href="#">Əvvəlki</a></li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">Növbəti</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        const monthlyLabels = /*[[${monthlyStats.![label]}]]*/ [];
+        const monthlyVip = /*[[${monthlyStats.![vipTotal]}]]*/ [];
+        const monthlyProduct = /*[[${monthlyStats.![productTotal]}]]*/ [];
+        const yearlyLabels = /*[[${yearlyStats.![label]}]]*/ [];
+        const yearlyVip = /*[[${yearlyStats.![vipTotal]}]]*/ [];
+        const yearlyProduct = /*[[${yearlyStats.![productTotal]}]]*/ [];
+
+        let paymentChart;
+        function renderPaymentChart(labels, vip, product) {
+            const ctx = document.getElementById('paymentPeriodChart').getContext('2d');
+            if (paymentChart) {
+                paymentChart.destroy();
+            }
+            paymentChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'VIP Səbət (₼)',
+                            data: vip,
+                            backgroundColor: '#0d6efd'
+                        },
+                        {
+                            label: 'Mağaza (₼)',
+                            data: product,
+                            backgroundColor: '#0dcaf0'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top' }
+                    },
+                    scales: {
+                        y: { beginAtZero: true }
+                    }
+                }
+            });
+        }
+
+        function showPaymentChart(period) {
+            document.getElementById('btnMonthly').classList.toggle('active', period === 'monthly');
+            document.getElementById('btnYearly').classList.toggle('active', period === 'yearly');
+            if (period === 'monthly') {
+                renderPaymentChart(monthlyLabels, monthlyVip, monthlyProduct);
+            } else {
+                renderPaymentChart(yearlyLabels, yearlyVip, yearlyProduct);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            renderPaymentChart(monthlyLabels, monthlyVip, monthlyProduct);
+        });
+    </script>
+
+</main>
+</body>
+</html>
